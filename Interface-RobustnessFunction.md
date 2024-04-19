@@ -1,0 +1,3 @@
+This interface parametric with respect to a set of truth values **T** has the method **eval**, which interprets an evolution sequence ([EvolutionSequence](https://github.com/stark-tool/Bio-STARK/wiki/Class-EvolutionSequence/)), a computation step and a size for perturbed sample sets ([SampleSet](https://github.com/stark-tool/Bio-STARK/wiki/Class-SampleSet)\<[PerturbedSystem](https://github.com/stark-tool/Bio-STARK/wiki/Class-PerturbedSystem)\>) by mapping them to a truth value in **T**.
+
+ 
