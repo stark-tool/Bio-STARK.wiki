@@ -1,6 +1,6 @@
 This class implementing updates on data states has two private instance variables: 
 
-* **index**, which identifies the datum to be updated as its position in the array in [DataState](https://github.com/quasylab/jspear/wiki/CLass-DataState/) hosting data values. 
+* **index**, which identifies the datum to be updated as its position in the array in [DataState](https://github.com/stark-tool/Bio-STARK/wiki/CLass-DataState/) hosting data values. 
 
 * **value**, which is the value to be assigned to that datum.
 
