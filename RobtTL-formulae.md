@@ -1,6 +1,6 @@
 Package **robtl** contains the following interfaces:
 
-* Interface [RobustnessFormula](https://github.com/quasylab/jspear/wiki/Interface-RobustnessFormula) specifies _RobTL formulae_. Formulae are built compositionally by means of suitable operators. There is a class implementing this interface for each of those operators. 
+* Interface [RobustnessFormula](https://github.com/stark-tool/Bio-STARK/wiki/Interface-RobustnessFormula) specifies _RobTL formulae_. Formulae are built compositionally by means of suitable operators. There is a class implementing this interface for each of those operators. 
 
 * Interface [RobustnessFunction<T>](https://github.com/stark-tool/Bio-STARK/wiki/Interface-RobustnessFunction) is parametric with respect a set **T** of truth values and specifies _interpretations of formulae_, namely mappings from a triple consisting of an evolution sequence (i.e. an [EvolutionSequence](https://github.com/stark-tool/Bio-STARK/wiki/Class-EvolutionSequence/)), a computation step and a size for perturbed sample sets ([SampleSet](https://github.com/stark-tool/Bio-STARK/wiki/Class-SampleSet/)\<[PerturbedSystem](https://github.com/stark-tool/Bio-STARK/wiki/Class-PerturbedSystem)\>), to a truth value in **T**.  
 
