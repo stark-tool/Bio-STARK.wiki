@@ -1,6 +1,6 @@
 The package contains the following classes and interfaces:
 
-* Interface [Perturbation](https://github.com/quasylab/jspear/wiki/Interface-Perturbation) specifies _perturbations_.
+* Interface [Perturbation](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Perturbation) specifies _perturbations_.
 Perturbations are constructed in a compositional way by using suitable operators, and there is a class implementing the interface for each of those operators.
 
 * Class [NonePerturbation](https://github.com/stark-tool/Bio-STARK/wiki/Class-NonePerturbation) implements harmless perturbations.
