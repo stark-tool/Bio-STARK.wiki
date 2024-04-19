@@ -1,0 +1,1 @@
+This class implementing [DistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Interface-DistanceExpression) is similar to [AtomicDistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Class-AtomicDistanceExpression) and, clearly, variable **distance** is not needed.
