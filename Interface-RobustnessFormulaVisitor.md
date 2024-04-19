@@ -1,0 +1,3 @@
+For each operator over RobTL formulae, namely for each class implementing interface [RobustnessFormula](https://github.com/stark-tool/Bio-STARK/wiki/Interface-RobustnessFormula), this interface parametric with respect to a set of truth values **T** offers a suitable method that, given a RobTL formula constructed by applying that operator as outermost one, returns an interpretation over **T**, namely a function implementing [RobustnessFunction\<T\>](https://github.com/stark-tool/Bio-STARK/wiki/Interface-RobustnessFunction). 
+
+Moreover, the interface has method **eval**, which can be applied to any RobTL formula, independently on its structure, and returns the interpretation over **T**.
