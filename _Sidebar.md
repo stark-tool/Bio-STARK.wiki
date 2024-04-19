@@ -5,7 +5,7 @@
 2. [The theory behind the tool](https://github.com/stark-tool/Bio-STARK/wiki/the-theory-behind-the-tool)
 
 4. [The Java classes](https://github.com/stark-tool/Bio-STARK/wiki/the-Java-classes)
-   * [Data states](https://github.com/qstark-tool/Bio-STARK/wiki/Data-states)
+   * [Data states](https://github.com/stark-tool/Bio-STARK/wiki/Data-states)
    * [Controllers](https://github.com/stark-tool/Bio-STARK/wiki/Controllers)
    * [Distance expressions](https://github.com/stark-tool/Bio-STARK/wiki/Distance-expressions)
    * [Perturbations](https://github.com/stark-tool/Bio-STARK/wiki/Perturbations)
