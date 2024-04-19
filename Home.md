@@ -14,10 +14,10 @@ Briefly, STARK includes:
 
 In this wiki we will explore these five modules in detail, giving to the users all the information they need to use STARK for their analysis.
 
-1. [Getting started with STARK](https://github.com/quasylab/jspear/wiki/Getting-started-with-STARK)
-2. [The theory behind the tool](https://github.com/quasylab/jspear/wiki/The-theory-behind-the-tool)
-3. [The Java classes](https://github.com/quasylab/jspear/wiki/The-Java-classes)
-4. [Case studies](https://github.com/quasylab/jspear/wiki/Case-studies)
+1. [Getting started with STARK](https://github.com/quasylab/Bio-Stark/wiki/Getting-started-with-STARK)
+2. [The theory behind the tool](https://github.com/quasylab/Bio-Stark/wiki/The-theory-behind-the-tool)
+3. [The Java classes](https://github.com/quasylab/jspear/Bio-Stark/The-Java-classes)
+4. [Case studies](https://github.com/quasylab/jspear/Bio-Stark/Case-studies)
 
 
 ## The STARK team
