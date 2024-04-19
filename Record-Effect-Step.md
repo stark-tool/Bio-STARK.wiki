@@ -1,6 +1,6 @@
 This record has two variables:
-* **effect**, which is the list of updates (i.e. a list of [DataStateUpdate](https://github.com/Bio-STARK/wik/wiki/Class-Data-State-Update)) that are applied on the data state at present computation step. 
-* **next**, which is the new controller ([Controller](https://github.com/Bio-STARK/wik/wiki/Interface-Controller)) that will run at next computation step.  
+* **effect**, which is the list of updates (i.e. a list of [DataStateUpdate](https://github.com/stark-tool/Bio-STARKwiki/Class-Data-State-Update)) that are applied on the data state at present computation step. 
+* **next**, which is the new controller ([Controller](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Controller)) that will run at next computation step.  
  
 This record offers the following public methods:
 
