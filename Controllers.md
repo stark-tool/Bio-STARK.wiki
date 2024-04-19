@@ -19,7 +19,7 @@ Controllers are constructed in a compositional way by using suitable operators, 
 
 * Class [IfThenElseController](https://github.com/stark-tool/Bio-STARK/wiki/Class-If-Then-Else-Controller/) implements a controller consisting of a guard and two controllers, the idea being that by evaluating the guard on the data state, one of those two controllers is selected for running. 
 
-* Class [GenerativeChoiceController](https://github.com/stark-tool/Bio-STARKr/wiki/Class-Generative-Choice-Controller/) implements a controller consisting of a probability weight and two controllers, the idea being that one of those two controllers is probabilistic selected for running.
+* Class [GenerativeChoiceController](https://github.com/stark-tool/Bio-STARK/wiki/Class-Generative-Choice-Controller/) implements a controller consisting of a probability weight and two controllers, the idea being that one of those two controllers is probabilistic selected for running.
 
 * Class [ParallelController](https://github.com/stark-tool/Bio-STARK/wiki/Class-Parallel-Controller/) implements a controller consisting of two controllers that run synchronously in parallel. 
 
