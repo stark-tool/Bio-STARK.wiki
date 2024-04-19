@@ -1,0 +1,1 @@
+This functional interface is similar to interface **DataStateExpression**, but method **eval** requires a random generator besides a data state.
