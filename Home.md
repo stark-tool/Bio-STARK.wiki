@@ -14,10 +14,10 @@ Briefly, STARK includes:
 
 In this wiki we will explore these five modules in detail, giving to the users all the information they need to use STARK for their analysis.
 
-[Getting started with STARK](https://github.com/stark-tool/Bio-STARK/wiki/Getting-started-with-STARK)
-[The theory behind the tool](https://github.com/stark-tool/Bio-STARK/wiki/The-theory-behind-the-tool)
-[The Java classes](https://github.com/stark-tool/Bio-STARK/The-Java-classes)
-[Case studies](https://github.com/stark-tool/Bio-STARK/Case-studies)
+1. [Getting started with STARK](https://github.com/stark-tool/Bio-STARK/wiki/Getting-started-with-STARK)
+1. [The theory behind the tool](https://github.com/stark-tool/Bio-STARK/wiki/The-theory-behind-the-tool)
+1. [The Java classes](https://github.com/stark-tool/Bio-STARK/The-Java-classes)
+1. [Case studies](https://github.com/stark-tool/Bio-STARK/Case-studies)
 
 
 ## The STARK team
