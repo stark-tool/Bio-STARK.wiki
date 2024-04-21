@@ -18,7 +18,7 @@ For $i=1, 2, 3$ we have the following variables that will allow us to model the 
 * $X_i$: amount of mRNA molecules.
 * $Z_i$: amount of proteins.
 * $kon_{i}$: rate constant of gene i activation
-* $koff_{I}$ : rate constant of gene i deactivation
+* $koff_{i}$ : rate constant of gene i deactivation
 * $s_{0,i}$ : rate constant of transcription
 * $s_{1,i}$ : rate constant of translation
 * $d_{0,i}$ : rate constant of mRNA degradation
@@ -45,7 +45,7 @@ Clearly, it always holds that: $G_i$ + $AG_i$ = 1.
     BMC Systems Biology (2017) 11:105", we use chemical reactions for specifying the repressilator in the two state
     model approach.
     In particular, reactions model the following dynamics:
-    - activation of the promoter, modelled by reaction Gi -- koni --> AGi
+    - activation of the promoter, modelled by reaction $G_i$ -- $kon_{I}$ --> $AG_i$
     - deactivation of the promoter, modelled by reaction AGi -- koffi --> Gi,
     - transcritpion, modelled by reaction AGi -- s0i --> Xi + AGi,
     - translation, modelled by reaction Xi -- s1i --> Xi + Zi,
