@@ -7,8 +7,7 @@ We have introduced BIO-STARK with this exact purpose.
 
 BIO-STARK is an evolution of tool [_STARK_](https://github.com/quasylab/jspear), which was proposed for the specification, analysis and verification of robustness properties of Cyber-Physical Systems (CPSs).
 
-
-As in the case of STARK, the core of BIO-STARK is constituted by the [_evolution sequence model_](https://doi.org/10.46298/lmcs-19%283:2%292023) for the representation of systems behaviour, and on the [_Robustness Temporal Logic_](https://arxiv.org/abs/2212.11158) (_RobTL_) for the specification of robustness properties.
+As in the case of STARK, the core of BIO-STARK is constituted by the [_evolution sequence model_](https://doi.org/10.46298/lmcs-19%283:2%292023) for the representation of systems behaviour, and on the [_Robustness Temporal Logic_](https://arxiv.org/abs/2212.11158) (_RobTL_) for the specification of robustness properties. However, the evolution sequence model in STARK bases on discrete-time approach, which is appropriate for cyber-physical systems but not for most of biological systems. For this reason, BIO-STARK bases on a _time-points_ approach: time is continuous, systems evolve according to continuous time, and we observe and compare them at fixed time points that are chosen parametrically with respect to a given _granularity_. 
 
 In the bibliographical references reported at the end of this page, we have argued that, using the evolution sequence model, the study of robustness boils down to being able to measure both, the effect of **perturbations** on the behaviour of a given system, and the capability of a (perturbed) system to fulfill its original tasks.
 To this end, we make use of a **distance over distributions on data states**, measuring their differences with respect to a given target, and then we exploit the operators of RobTL to analyse the evolution of this distance on the evolution sequences, while possibly taking into consideration _different objectives and perturbations in time_.
@@ -16,17 +15,37 @@ To this end, we make use of a **distance over distributions on data states**, me
 
 
 
-# The evolution sequence model in STARK
+# The evolution sequence model in BIO-STARK
 
-In STARK, the basic idea behind the evolution sequence model is to model the _agents_ and the _environment_ as separate entities, and then model their interaction in terms of the changes that they induce on a shared _data space_ **D**, containing the values assumed by the _parameters_ and _variables_ necessary to represent the considered system.
+As in STARK, the basic idea behind the evolution sequence model is to model the _agents_ and the _environment_ as separate entities, and then model their interaction in terms of the changes that they induce on a shared _data space_ **D**. 
+The environment is used in STARK to model the physical components of CPSs and are used in BIO-STARK to model biochemical reactions, intracellular behaviour, regulatory networks, biomolecular interactions, etc. The agents are used in STARK to model the cyber component of 
+CPSs and are used in BIO-STARK to model entities that are able to control the system, such as a therapy scheduling.
+In STARK the data space contains the values assumed by the _parameters_ and _variables_ necessary to represent the considered system.
+In BIO-STARK the data space contains also the variables that allows for managing time: _timeStep_ representing the last
+time point that was reached; _timeReal_ representing the total time elapsed since the beginning of the computation; _timeDelta_ representing the duration of the current computation step; _granularity_ representing the chosen granularity, i.e., the time interval between observations.
+
 We call **system configuration** the triple consisting of the set of internal states of the agents, the set of functions constituting the environment, and the current state of the data space, called **data state** and represented by a mapping **d** from variables to values.
+When simulating each computation step, the δ t is added to te, allowing us to keep
+track of the total time elapsed. Variable gr is used to state how frequently we will
+observe the system. Intuitively, the granularity is the time interval between time points
+at which we can observe the configuration of the system, and it disregards the number
+of computation steps that occur between two consecutive time points. An evolution
+sequence is then the sequence of distributions that are reached at the time points
 
-At each step, the agents and the environment induce some changes on the data state providing thus a new data state at the next step.
-Those modifications are also subject to the presence of uncertainties, meaning that it is not always possible to determine exactly the values assumed by data at the next step.
-Hence, we model the changes induced at each step as a probability measure on the attainable data states.
+
+
+STARK based on discrete-time approach, giving rise to a step-by-step evolution of the system: at each step, the agents and the environment induce some changes on the data state providing thus a new data state at the next step. Those modifications are also subject to the presence of uncertainties, meaning that it is not always possible to determine exactly the values assumed by data at the next step.
+Hence, the changes induced at each step are modeled as a probability measure on the attainable data states.
 
 The behaviour of the system is then entirely expressed by its **evolution sequence**, i.e., the sequence of probability measures over the data states obtained at each step.
 In other words, the evolution sequence is the discrete-time version of the cylinder of _all possible trajectories_ of the system.
+
+The step-by-step approach of STARK has been successfully applied to CPSs, but is not enough we cannot appreciate the time discrepancies in the dynamics of the networks: the stochastic behaviour is only related to the selection of the next reaction to occur, but the information on time jumps between reactions is disregarded. 
+An analogous argument applies to the modelling of intracellular behaviour, regulatory networks, biomolecular interactions, etc.
+Moreover, when modelling higher level systems, we can make use of agents for controlling their dynamics. 
+For instance, agents can be used to model a therapy scheduling.
+Hence, to obtain a more relevant and physically meaningful comparison of biological systems, we need to enhance the discrete-time approach of STARK, and transform the step-by-step modelling into a \emph{time point} modelling.
+
 
 
 ## Modelling the data space
