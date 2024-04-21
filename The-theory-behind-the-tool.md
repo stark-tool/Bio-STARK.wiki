@@ -258,7 +258,7 @@ $$
 # The Robustness Temporal Logic
 
 We have introduced RobTL as the first logic allowing one to express _temporal properties of distances_ over systems behaviours.
-This is made possible by using atomic propositions of the form $\Delta(\mathtt{exp},\mathtt{p}) \bowtie \eta$ to evaluate the distance between an evolution sequence and its perturbed version at a given time step, where the distance is specified by an expression $\mathtt{exp}$ and the perturbation is specified by a perturbation function $\mathtt{p}$, and to compare it with the threshold $\eta$.
+This is made possible by using atomic propositions of the form $\Delta(\mathtt{exp},\mathtt{p}) \bowtie \eta$ to evaluate the distance between an evolution sequence and its perturbed version at a given time point, where the distance is specified by an expression $\mathtt{exp}$ and the perturbation is specified by a perturbation function $\mathtt{p}$, and to compare it with the threshold $\eta$.
 Then, we combine atomic propositions with classic Boolean and temporal operators, in order to extend these evaluations to the entire evolution sequence.
 
 Hence, there are three main components constituting RobTL formulae: 
@@ -276,7 +276,7 @@ The satisfaction relation $\models$ is defined inductively on the structure of f
 * $S,\tau \models \top$ for all $S,\tau$;
 
 * $S,\tau \models \Delta(\mathtt{exp},\mathtt{p}) \bowtie \eta$ if and only if $\mathtt{exp}(S,S_{|_{\mathtt{p},\tau}},\tau) \bowtie \eta$ 
-  * where $S_{|_{\mathtt{p},\tau}}$ is the evolution sequence that we obtain by applying the perturbation $\mathtt{p}$ to $S$ at time $\tau$;
+  * where $S_{|_{\mathtt{p},\tau}}$ is the evolution sequence that we obtain by applying the perturbation $\mathtt{p}$ to $S$ at time point $\tau$;
 
 * $S,\tau \models \neg \varphi$ if and only if $S,\tau \not\models \varphi$;
 
@@ -286,13 +286,13 @@ The satisfaction relation $\models$ is defined inductively on the structure of f
   * $S,\tau' \models \varphi_2$ and 
   * for all $\tau'' \in I+\tau, \tau''<\tau'$ it holds that $S,\tau'' \models \varphi_1$, where, for $I = [a,b]$, we let $I + \tau = \[a+\tau, b+\tau\]$.
 
-### A note on temporal operators and time steps
+### A note on temporal operators and time points
 
 We remark that:
 
-* The temporal operators in the logic determine, together with the time step at which we evaluate the formula, the time step at which the perturbation is applied to the given evolution sequence, as well as the time step at which we start the evaluation of the distance.
+* The temporal operators in the logic determine, together with the time point at which we evaluate the formula, the time point at which the perturbation is applied to the given evolution sequence, as well as the time point at which we start the evaluation of the distance.
 
-* The temporal operators in the distance expressions allow us to evaluate, and compare, the distance between the evolution sequence at different time steps, but they never affect the time step at which perturbations are applied.
+* The temporal operators in the distance expressions allow us to evaluate, and compare, the distance between the evolution sequence at different time points, but they never affect the time point at which perturbations are applied.
 
 
 
