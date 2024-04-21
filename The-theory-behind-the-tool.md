@@ -16,9 +16,9 @@ To this end, we make use of a **distance over distributions on data states**, me
 
 
 
-# The evolution sequence model
+# The evolution sequence model in STARK
 
-The basic idea behind the evolution sequence model is to model the _agents_ and the _environment_ as separate entities, and then model their interaction in terms of the changes that they induce on a shared _data space_ **D**, containing the values assumed by the _parameters_ and _variables_ necessary to represent the considered system.
+In STARK, the basic idea behind the evolution sequence model is to model the _agents_ and the _environment_ as separate entities, and then model their interaction in terms of the changes that they induce on a shared _data space_ **D**, containing the values assumed by the _parameters_ and _variables_ necessary to represent the considered system.
 We call **system configuration** the triple consisting of the set of internal states of the agents, the set of functions constituting the environment, and the current state of the data space, called **data state** and represented by a mapping **d** from variables to values.
 
 At each step, the agents and the environment induce some changes on the data state providing thus a new data state at the next step.
