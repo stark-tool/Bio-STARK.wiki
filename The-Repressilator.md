@@ -33,7 +33,7 @@ Then we have the following reactions:
 * mRNA degradation, modelled by reaction $X_i$ -- $d_{0,i}$ --> $\emptyset$
 * protein degradation, modelled by reaction $Z_i$ -- $d_{1,i}$ --> $\emptyset$.
 
-Clearly, $X_i$ and $Z_i$ are not conserved quantities, whereas Gi and AGi satisfy the conservation relation Gi + AGi = 1.
+Clearly, $X_i$ and $Z_i$ are not conserved quantities, whereas $G_i$ and $AG_i$ satisfy the conservation relation Gi + AGi = 1.
     
 The value of $Z_1$, $Z_2$, $Z_3$ will impact on $kon_{1}$, $kon_{2}$, $kon_{3}$, thus realising gene interaction.
     
