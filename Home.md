@@ -10,7 +10,7 @@ Briefly, STARK includes:
 * a statistical model checker for RobTL formulae;
 * a module for the interaction with the user (front-end).
 
-## Contents of the STARK wiki
+## Contents of the BIO_STARK wiki
 
 In this wiki we will explore these five modules in detail, giving to the users all the information they need to use STARK for their analysis.
 
