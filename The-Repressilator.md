@@ -18,11 +18,11 @@ For $i=1, 2, 3$ we have the following variables that will allow us to model the 
 * $X_i$: amount of mRNA molecules.
 * $Z_i$: amount of proteins.
 * $kon_{i}$: rate constant of gene i activation
-* $koff_{i}$: rate constant of gene i deactivation
-* $s_{0,i}$: rate constant of transcription
-* $s_{1,i}$: rate constant of translation
-* $d_{0,i}$: rate constant of mRNA degradation
-* $d_{1,i}$: rate constant of protein degradation.
+* $koff_{I}$ : rate constant of gene i deactivation
+* $s_{0,i}$ : rate constant of transcription
+* $s_{1,i}$ : rate constant of translation
+* $d_{0,i}$ : rate constant of mRNA degradation
+* $d_{1,i}$ : rate constant of protein degradation.
 
 Clearly, it always holds that: $G_i$ + $AG_i$ = 1.
 
