@@ -30,7 +30,7 @@ Three classes model RobTL formulae constructed by using temporal operators:
 
 * Class [EventuallyRobustnessFormula](https://github.com/stark-tool/Bio-STARK/wiki/Class-EventuallyRobustnessFormula) models _eventually_ temporal operator, which specifies that an argument RobTL formula must be satisfied in at least one instant in a given time points interval.
 
-* Class [UntilRobustnessFormula](https://github.com/stark-tool/Bio-STARK/wiki/Class-UntilRobustnessFormula) models _until_ temporal operator, which specifies how two arguments RobTL formulae must hold in a given time interval: the second one must be satisfied in an arbitrary point in the interval, and the first one in all earlier instants.
+* Class [UntilRobustnessFormula](https://github.com/stark-tool/Bio-STARK/wiki/Class-UntilRobustnessFormula) models _until_ temporal operator, which specifies how two arguments RobTL formulae must hold in a given time interval: the second one must be satisfied in an arbitrary point in the interval, and the first one in all earlier points.
 
 Two classes implementing [RobustnessFormulaVisitor<T>](https://github.com/stark-tool/Bio-STARK/wiki/Interface-RobustnessFormulaVisitor) model visitors over booleans and [TruthValues](https://github.com/stark-tool/Bio-STARK/wiki/Class-TruthValues).
 
