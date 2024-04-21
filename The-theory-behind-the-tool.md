@@ -99,7 +99,7 @@ Hence, for simplicity, we do not explicitly present a syntactic definition of th
 
 We call _configuration_ the triple $(P,\mathbf{d},\mathcal{E})$ consisting of the current state of the agents $P$, the current data state $\mathbf{d}$ and the environment $\mathcal{E}$.
 
-As the agents-environment interplay can be observed only in the changes they induce on the data states, we define the *evolution sequence* of a configuration as the sequence of distributions over data states that are reached by it, step-by-step. 
+As the agents-environment interplay can be observed only in the changes they induce on the data states, we define the *evolution sequence* of a configuration as the sequence of distributions over data states that are reached by it, time-point-by-time-point. 
 
 
 
@@ -107,7 +107,7 @@ As the agents-environment interplay can be observed only in the changes they ind
 # Distances over evolution sequences
 
 In most application contexts, we have that both, the tasks of the system and possible perturbations over its behaviour, can be expressed in a purely data-driven fashion.
-In the case of tasks, at any time step, any difference between the desired value of some parameters of interest and the data actually obtained can be interpreted as a flaw in the behaviour of the system.
+In the case of tasks, at any time point, any difference between the desired value of some parameters of interest and the data actually obtained can be interpreted as a flaw in the behaviour of the system.
 We capture these flaws by means of **penalty functions**.
 These penalties are then used to define a **ground hemidistance on data states**, expressing how much a data state is worse than another with respect to the task identified by the penalty. 
 We then use **distance expressions** to extend this ground distance to distributions and evolution sequences. 
@@ -152,7 +152,7 @@ $$>^{\rho}(S_1,S_2,\tau) = W(m_{\rho,\tau})(S_{2}^{\tau},S_{1}^{\tau})$$
 where $S_x^\tau$ denotes the distribution reached at time $\tau$ in the evolution sequence $S_x$.
 We remark that since the ground distance $m_{\rho,\tau}$ is a hemimetric, in general the results of the computation of the two atomic expressions will be different (as hemimetrics are pseudometrics that are not necessarily symmetric).
 
-* Then we provide three _temporal expression_ operators, namely $F^{I}$, $G^{I}$ and $U^{I}$, allowing for the evaluation of minimal and maximal distances over a given time interval.
+* Then we provide three _temporal expression_ operators, namely $F^{I}$, $G^{I}$ and $U^{I}$, allowing for the evaluation of minimal and maximal distances over a given time-points interval.
 Specifically:
 
 $$F^{I}\text{ } \mathtt{exp} (S_1,S_2,\tau) = \min_{t \in I + \tau} \mathtt{exp}(S_1,S_2,t);$$
@@ -196,13 +196,13 @@ $$
 where:
 * $\mathtt{nil}$ is the perturbation with _no effects_;
 
-* $\mathtt{f}@\tau$ is an _atomic perturbation_, i.e., a function $\mathtt{f}$ that maps a data state to a distribution over data states, and that is applied precisely after $\tau$ time steps from the current instant;
+* $\mathtt{f}@\tau$ is an _atomic perturbation_, i.e., a function $\mathtt{f}$ that maps a data state to a distribution over data states, and that is applied precisely after $\tau$ time pointss from the current instant;
 
 * $\mathtt{p}_1 ; \mathtt{p}_2$ is a _sequential perturbation_, i.e., perturbation $\mathtt{p}_2$ is applied at the time step subsequent to the (final) application of $\mathtt{p}_1$;
 
 * $\mathtt{p}^n$ is an _iterated perturbation_, i.e., perturbation $\mathtt{p}$ is applied for a total of $n$ times.
 
-Given the specification of a perturbation, its effects on the current data state are obtained by means of two functions: $\mathsf{effect}(\mathtt{p})$, that describes the effect of $\mathtt{p}$ at the current step, and $\mathsf{next}(\mathtt{p})$, that identifies the perturbation that will be applied at the next step.
+Given the specification of a perturbation, its effects on the current data state are obtained by means of two functions: $\mathsf{effect}(\mathtt{p})$, that describes the effect of $\mathtt{p}$ at the current time point, and $\mathsf{next}(\mathtt{p})$, that identifies the perturbation that will be applied at the next time point.
 Both functions are defined inductively on the structure of perturbations.
 
 $$
