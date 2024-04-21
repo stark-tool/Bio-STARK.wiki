@@ -21,8 +21,7 @@ As in STARK, the basic idea behind the evolution sequence model is to model the 
 The environment is used in STARK to model the physical components of CPSs and is used in BIO-STARK to model biochemical reactions, intracellular behaviour, regulatory networks, biomolecular interactions, etc. The agents are used in STARK to model the cyber component of 
 CPSs, and are used in BIO-STARK to model entities that aim to control the system, such as a therapy scheduling.
 In STARK the data space contains the values assumed by the _parameters_ and _variables_ necessary to represent the considered system.
-In BIO-STARK the data space contains also the variables that allows for managing time: _timeStep_ representing the last
-time point that was reached; _timeReal_ representing the total time elapsed since the beginning of the computation; _timeDelta_ representing the duration of the current computation step; _granularity_ representing the chosen granularity, i.e., the time interval between observations.
+In BIO-STARK the data space contains also the variables that allows for managing time.
 
 We call **system configuration** the triple consisting of the set of internal states of the agents, the set of functions constituting the environment, and the current state of the data space, called **data state** and represented by a mapping **d** from variables to values.
 
