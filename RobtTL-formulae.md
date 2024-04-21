@@ -12,7 +12,7 @@ Three classes model constant formulae:
 
 * Class [FalseRobustnessFormula](https://github.com/stark-tool/Bio-STARK/wiki/Class-FalseRobustnessFormula) models the formula false.
 
-* Class [AtomicRobustnessFormula](https://github.com/stark-tool/Bio-STARK/wiki/Class-AtomicRobustnessFormula) models RobTL atomic formulae. An atomic formula is parametric with respect to: 1) a perturbation (i.e. a [Perturbation](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Perturbation)), which is applied to the nominal evolution sequence (an [EvolutionSequence](https://github.com/stark-tool/Bio-STARK/wiki/Class-EvolutionSequence)) and at the computation step on which the formula is evaluated, thus originating a perturbed evolution sequence (a [PerturbedEvolutionSequence](https://github.com/stark-tool/Bio-STARK/wiki/Class-PerturbedEvolutionSequence)); 2) a distance expression (a [DistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Interface-DistanceExpression)), which defines a distance between the original and the perturbed evolution sequences; 3) a threshold, which is a real value; and 4) a relational operator that allows for comparing the distance between the two evolution sequences and the threshold.
+* Class [AtomicRobustnessFormula](https://github.com/stark-tool/Bio-STARK/wiki/Class-AtomicRobustnessFormula) models RobTL atomic formulae. An atomic formula is parametric with respect to: 1) a perturbation (i.e. a [Perturbation](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Perturbation)), which is applied to the nominal evolution sequence (an [EvolutionSequence](https://github.com/stark-tool/Bio-STARK/wiki/Class-EvolutionSequence)) and at the time point on which the formula is evaluated, thus originating a perturbed evolution sequence (a [PerturbedEvolutionSequence](https://github.com/stark-tool/Bio-STARK/wiki/Class-PerturbedEvolutionSequence)); 2) a distance expression (a [DistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Interface-DistanceExpression)), which defines a distance between the original and the perturbed evolution sequences; 3) a threshold, which is a real value; and 4) a relational operator that allows for comparing the distance between the two evolution sequences and the threshold.
 
 Four classes model RobTL formulae constructed by using boolean operators:
 
@@ -26,11 +26,11 @@ Four classes model RobTL formulae constructed by using boolean operators:
 
 Three classes model RobTL formulae constructed by using temporal operators:
 
-* Class [AlwaysRobustnessFormula](https://github.com/stark-tool/Bio-STARK/wiki/Class-AlwaysRobustnessFormula) models _always_ temporal operator, which specifies that an argument RobTL formula must be satisfied in all instants in a given time interval.
+* Class [AlwaysRobustnessFormula](https://github.com/stark-tool/Bio-STARK/wiki/Class-AlwaysRobustnessFormula) models _always_ temporal operator, which specifies that an argument RobTL formula must be satisfied in all instants in a given time points interval.
 
-* Class [EventuallyRobustnessFormula](https://github.com/stark-tool/Bio-STARK/wiki/Class-EventuallyRobustnessFormula) models _eventually_ temporal operator, which specifies that an argument RobTL formula must be satisfied in at least one instant in a given time interval.
+* Class [EventuallyRobustnessFormula](https://github.com/stark-tool/Bio-STARK/wiki/Class-EventuallyRobustnessFormula) models _eventually_ temporal operator, which specifies that an argument RobTL formula must be satisfied in at least one instant in a given time points interval.
 
-* Class [UntilRobustnessFormula](https://github.com/stark-tool/Bio-STARK/wiki/Class-UntilRobustnessFormula) models _until_ temporal operator, which specifies how two arguments RobTL formulae must hold in a given time interval: the second one must be satisfied in an arbitrary instant in the interval, and the first one in all earlier instants.
+* Class [UntilRobustnessFormula](https://github.com/stark-tool/Bio-STARK/wiki/Class-UntilRobustnessFormula) models _until_ temporal operator, which specifies how two arguments RobTL formulae must hold in a given time interval: the second one must be satisfied in an arbitrary point in the interval, and the first one in all earlier instants.
 
 Two classes implementing [RobustnessFormulaVisitor<T>](https://github.com/stark-tool/Bio-STARK/wiki/Interface-RobustnessFormulaVisitor) model visitors over booleans and [TruthValues](https://github.com/stark-tool/Bio-STARK/wiki/Class-TruthValues).
 
