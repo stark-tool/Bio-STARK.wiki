@@ -1,5 +1,5 @@
 ***
-Let us now explore the back-end of STARK.
+Let us now explore the classes of BIO-STARK.
 
 There are several classes and interfaces allowing for modelling systems and their evolutions. More precisely, these [classes and interfaces](https://github.com/stark-tool/Bio-STARK/wiki/Systems) allow for modelling [system configurations](https://github.com/stark-tool/Bio-STARK/wiki/the-theory-behind-the-tool#evolution-sequences), sets of system configurations representing _distributions_ over system configurations, and sequences of sets of system configurations representing [evolution sequences](https://github.com/stark-tool/Bio-STARK/wiki/the-theory-behind-the-tool#evolution-sequences).
 
