@@ -26,18 +26,18 @@ For $i=1, 2, 3$ we have the following variables that will allow us to model the 
 
 Then we have the following reactions:
 
-* activation of the promoter, modelled by reaction $G_i$ -- $kon_{i}$ --> $AG_i$.
-* deactivation of the promoter, modelled by reaction $AG_i$ -- $koff_{i}$ --> $G_i$ ,
-* transcritpion, modelled by reaction $AG_i$ -- $s_{0,i}$ --> $X_i$ + $AG_i$,
-* translation, modelled by reaction $X_i$ -- $s_{1,i}$ --> Xi + $Z_i$,
-* mRNA degradation, modelled by reaction $X_i$ -- $d_{0,i}$ --> $\emptyset$,
+* activation of the promoter, modelled by reaction $G_i$ -- $kon_{i}$ --> $AG_i$
+* deactivation of the promoter, modelled by reaction $AG_i$ -- $koff_{i}$ --> $G_i$ 
+* transcritpion, modelled by reaction $AG_i$ -- $s_{0,i}$ --> $X_i$ + $AG_i$
+* translation, modelled by reaction $X_i$ -- $s_{1,i}$ --> Xi + $Z_i$
+* mRNA degradation, modelled by reaction $X_i$ -- $d_{0,i}$ --> $\emptyset$
 * protein degradation, modelled by reaction $Z_i$ -- $d_{1,i}$ --> $\emptyset$.
 
 Clearly, $X_i$ and $Z_i$ are not conserved quantities, whereas Gi and AGi satisfy the conservation relation Gi + AGi = 1.
     
 The value of $Z_1$, $Z_2$, $Z_3$ will impact on $kon_{1}$, $kon_{2}$, $kon_{3}$, thus realising gene interaction.
     
-It holds that $koff_{i}$ >> $kon_{i}$ and $koff_{i}$ >>$d_{0,i}$, so that mRNA is transcribed in "burst".
+It holds that $koff_{i}$ >> $kon_{i}$ and $koff_{i}$ >> $d_{0,i}$, so that mRNA is transcribed in "burst".
 
     
 
