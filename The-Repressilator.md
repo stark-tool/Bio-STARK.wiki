@@ -30,8 +30,8 @@ Then we have the following reactions:
 * deactivation of the promoter, modelled by reaction $AG_i$ -- $koff_{i}$ --> $G_i$ ,
 * transcritpion, modelled by reaction $AG_i$ -- $s_{0,i}$ --> $X_i$ + $AG_i$,
 * translation, modelled by reaction $X_i$ -- $s_{1,i}$ --> Xi + $Z_i$,
-* mRNA degradation, modelled by reaction $X_i$ -- $d_{0,i}$ --> empty set,
-* protein degradation, modelled by reaction $Z_i$ -- $d_{1,i}$ --> empty set.
+* mRNA degradation, modelled by reaction $X_i$ -- $d_{0,i}$ --> $\emptyset$,
+* protein degradation, modelled by reaction $Z_i$ -- $d_{1,i}$ --> $\emptyset$.
 
 Clearly, $X_i$ and $Z_i$ are not conserved quantities, whereas Gi and AGi satisfy the conservation relation Gi + AGi = 1.
     
