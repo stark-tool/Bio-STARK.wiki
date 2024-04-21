@@ -13,7 +13,7 @@ Following [Herbach et al.](https://bmcsystbiol.biomedcentral.com/articles/10.118
 We model a network with 3 genes.
 
 For $i=1, 2, 3$ we have the following variables that will allow us to model the status of such a kind of system:
-* $G_i $: models the inactive promoter, $G_i$ is 1 if the promoter is inactive, otherwise $G_i$ is 0.
+* $G_i \,$: models the inactive promoter, $G_i$ is 1 if the promoter is inactive, otherwise $G_i$ is 0.
 * $AG_i $: models the active promoter, $AG_i$ is 1 if the promoter is active, otherwise $AG_i$ is 0. 
 * $X_i$: amount of mRNA molecules.
 * $Z_i$: amount of proteins.
