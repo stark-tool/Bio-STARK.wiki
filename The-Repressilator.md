@@ -24,19 +24,14 @@ For $i=1, 2, 3$ we have the following variables that will allow us to model the 
 * $d_{0,i}$ : rate constant of mRNA degradation
 * $d_{1,i}$ : rate constant of protein degradation.
 
-\begin{align*}
-%& 
-\scalebox{0.9}{$\IG{i} \;\xrightleftharpoons[\; k_{\mathtt{off},i}\;]{\;k_{\mathtt{on},i}\;}\; \AG{i}$}
-%& 
-\quad \;
-\scalebox{0.9}{$\AG{i}\trans[s_{0,i}]\AG{i}+\X{i}$}
-\quad \;
-\scalebox{0.9}{$\X{i} \trans[s_{1,i}]\X{i}+\Z{i}$}
-\quad \;
-\scalebox{0.9}{$\X{i}\trans[d_{0,i}]\emptyset$}
-\quad \;
-\scalebox{0.9}{$\Z{i}\trans[d_{1,i}]\emptyset$}
-\end{align*}
+Then we have the following reactions:
+
+* activation of the promoter, modelled by reaction $G_i$ --$kon_{i}$ --> $AG_i$.
+* deactivation of the promoter, modelled by reaction AGi -- koffi --> Gi,
+* transcritpion, modelled by reaction AGi -- s0i --> Xi + AGi,
+* translation, modelled by reaction Xi -- s1i --> Xi + Zi,
+* mRNA degradation, modelled by reaction Xi -- d0i --> empty set,
+* protein degradation, modelled by reaction Zi -- d1i --> empty set.
 
 Clearly, it always holds that: $G_i$ + $AG_i$ = 1.
 
