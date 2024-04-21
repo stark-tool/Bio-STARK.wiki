@@ -145,7 +145,7 @@ $$\mathtt{exp} ::= \text{ } <^{\rho} \text{ } | \text{ } >^{\rho} \text{ } | \te
 
 We use expressions $\mathtt{exp}$ to define distances between two evolution sequences, $S_1,S_2$, starting from a given time step, $\tau$:
 
-* _Atomic expressions_ $<^{\rho}$ and $>^{\rho}$ are used to evaluate the distance between two distributions, at a given time step, with respect to the penalty function $\rho$.
+* _Atomic expressions_ $<^{\rho}$ and $>^{\rho}$ are used to evaluate the distance between two distributions, at a given time point, with respect to the penalty function $\rho$.
 Specifically: 
 $$<^{\rho}(S_1,S_2,\tau) = W(m_{\rho,\tau})(S_{1}^{\tau},S_{2}^{\tau})$$ 
 $$>^{\rho}(S_1,S_2,\tau) = W(m_{\rho,\tau})(S_{2}^{\tau},S_{1}^{\tau})$$ 
