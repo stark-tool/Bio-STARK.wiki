@@ -28,22 +28,22 @@ We call **system configuration** the triple consisting of the set of internal st
 BIO-STARK bases on time-points approach, giving rise to continuous evolution of the system and allowing for a time-point-by-time-point observation of the system: at each time point, the agents induce some instantaneous changes on the data state, then the environment induces a sequence of changes on the data state, where each change consumes a quantity of time. When the next time point is reached, the agents works again. Those modifications on data state are also subject to the presence of uncertainties, meaning that it is not always possible to determine exactly the values assumed by data at the next time point. Hence, the changes induced between two time points are modelled as a probability measure on the attainable data states. 
 
 The behaviour of the system is then entirely expressed by its **evolution sequence**, i.e., the sequence of probability measures over the data states obtained at each time point.
-In other words, the evolution sequence is the discrete-time version of the cylinder of _all possible trajectories_ of the system.
 
 
 ## Modelling the data space
 
-We define the data space by means of the four variables allowing for managing time, namely
+We define the data space by means of two kind of variables.
+We have four variables allowing for managing time, namely
 * _timeStep_, representing the last time point that was reached; 
 * _timeReal_ representing the total time elapsed since the beginning of the computation; 
 * _timeDelta_ representing the duration of the current computation step; 
 * _granularity_ representing the chosen granularity, i.e., the time interval between observations,
 
-and a _finite_ set $\mathrm{Var}$ of variables carrying all quantities of the system.
+Then we have and a _finite_ set $\mathrm{Var}$ of variables carrying all quantities of the system.
 Without loosing generality, we can assume that each variable $x$ takes values over some domain $D_x$ that is either a finite set, or a compact subset of $\mathbb{R}$.
 Moreover, as the set of variables is finite, we can always assume it to be ordered.
 
-Elements in a data space are then $(n+4)$-ples of the form $(t_1,,\dots,t_4,v_1,\dots,v_n)$, with $v_i \in D_{x_i}$, which can be also identified by means of functions $\mathbf{d} \colon \{ \mathrm{timeStep,timeReal,timeDelta,granularity} \} \cup \mathrm{Var} \to \mathbb{R}$ from variables to values, with $\mathbf{d}(x) \in D_x$ for all $x \in \mathrm{Var}$. 
+Elements in a data space are then $(n+4)$-ples of the form $(t_1,,\dots,t_4,v_1,\dots,v_n)$, with $v_i \in D_{x_i}$, which can be also identified by means of functions $\mathbf{d} \colon \left{ _timeStep_, _timeReal_, _timeDelta_, _granularity_} \right} \cup \mathrm{Var} \to \mathbb{R}$ from variables to values, with $\mathbf{d}(x) \in D_x$ for all $x \in \mathrm{Var}$. 
 Each function $\mathbf{d}$ identifies a particular configuration of the data in the data space, and it is thus called a **data state**.
 
 
