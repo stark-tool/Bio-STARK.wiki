@@ -1,3 +1,10 @@
+Stochastic simulation is fundamental in system biology, since it allows for capturing the effects of external interference and internal fluctuations on the behaviour of a system.
+These perturbations might be due to an unpredictable environment; to a dynamic, noisy, behaviour of the system itself; or even to the lack of knowledge on the exact behaviour of, e.g., a disease.
+Moreover, the complex behaviour of systems arises from the interaction of their numerous components: malfunctioning or corruption of these interactions may originate in severe diseases, such as cancer or diabetes.
+It is then crucial to study the effects of perturbations on a system, and whether the system maintains its nominal behaviour in spite of their presence.
+Hence, we need provide the BIO-STARK tool
+
+
 Cyber-Physical Systems (CPSs) are characterised by the interaction of various _agents_ operating in a highly changing and, sometimes, unpredictable _environment_.
 For instance, the dynamic physical environmental processes can only be approximated in order to become computationally tractable; some agents may appear, disappear, or become temporarily unavailable, thus causing faults or conflicts; sensors readings may be affected by measurement errors and approximations; etc.
 This means that the behaviour of the agents in a CPS is inherently subject to uncertainty and perturbations.
