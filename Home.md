@@ -11,7 +11,7 @@ Briefly, BIO-STARK includes:
 * a module for the evaluation of distances between behaviours;
 * a statistical model checker for RobTL formulae.
 
-## Contents of the BIO_STARK wiki
+## Contents of the BIO-STARK wiki
 
 In this wiki we will explore these three modules in detail, giving to the users all the information they need to use BIOsSTARK for their analysis.
 
