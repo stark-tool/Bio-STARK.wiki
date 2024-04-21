@@ -1,5 +1,5 @@
-This interface specifying distance expressions to be evaluated over two evolution sequences and a computation step, has two main methods:
-* **compute**, which returns the evaluation of the distance between two given evolution sequences at a given computation step.
+This interface specifying distance expressions to be evaluated over two evolution sequences and a time point, has two main methods:
+* **compute**, which returns the evaluation of the distance between two given evolution sequences at a given time point.
 * **evalCI**, which, besides making the same calculation of **compute**, computes also the related confidence interval by means of the bootstrap method with respect to a given number of repetitions and a given coverage probability.
 
 All classes implementing the interface define these methods inductively with respect to the structure of distance expressions. 
