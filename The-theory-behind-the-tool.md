@@ -25,32 +25,16 @@ In BIO-STARK the data space contains also the variables that allows for managing
 time point that was reached; _timeReal_ representing the total time elapsed since the beginning of the computation; _timeDelta_ representing the duration of the current computation step; _granularity_ representing the chosen granularity, i.e., the time interval between observations.
 
 We call **system configuration** the triple consisting of the set of internal states of the agents, the set of functions constituting the environment, and the current state of the data space, called **data state** and represented by a mapping **d** from variables to values.
-When simulating each computation step, the δ t is added to te, allowing us to keep
-track of the total time elapsed. Variable gr is used to state how frequently we will
-observe the system. Intuitively, the granularity is the time interval between time points
-at which we can observe the configuration of the system, and it disregards the number
-of computation steps that occur between two consecutive time points. An evolution
-sequence is then the sequence of distributions that are reached at the time points
 
+BIO-STARK bases on time-points approach, giving rise to continuous evolution of the system and allowing for a time-point-by-time-point observation of the system: at each time point, the agents induce some instantaneous changes on the data state, then the environment induces a sequence of changes on the data state, where each change consumes a quantity of time. When the next time point is reached, the agents works again. Those modifications are also subject to the presence of uncertainties, meaning that it is not always possible to determine exactly the values assumed by data at the next time point. Hence, the changes induced between two time points are modelled as a probability measure on the attainable data states. 
 
-
-STARK based on discrete-time approach, giving rise to a step-by-step evolution of the system: at each step, the agents and the environment induce some changes on the data state providing thus a new data state at the next step. Those modifications are also subject to the presence of uncertainties, meaning that it is not always possible to determine exactly the values assumed by data at the next step.
-Hence, the changes induced at each step are modeled as a probability measure on the attainable data states.
-
-The behaviour of the system is then entirely expressed by its **evolution sequence**, i.e., the sequence of probability measures over the data states obtained at each step.
+The behaviour of the system is then entirely expressed by its **evolution sequence**, i.e., the sequence of probability measures over the data states obtained at each time point.
 In other words, the evolution sequence is the discrete-time version of the cylinder of _all possible trajectories_ of the system.
-
-The step-by-step approach of STARK has been successfully applied to CPSs, but is not enough we cannot appreciate the time discrepancies in the dynamics of the networks: the stochastic behaviour is only related to the selection of the next reaction to occur, but the information on time jumps between reactions is disregarded. 
-An analogous argument applies to the modelling of intracellular behaviour, regulatory networks, biomolecular interactions, etc.
-Moreover, when modelling higher level systems, we can make use of agents for controlling their dynamics. 
-For instance, agents can be used to model a therapy scheduling.
-Hence, to obtain a more relevant and physically meaningful comparison of biological systems, we need to enhance the discrete-time approach of STARK, and transform the step-by-step modelling into a \emph{time point} modelling.
-
 
 
 ## Modelling the data space
 
-We define the data space by means of a _finite_ set $\mathrm{Var}$ of variables representing environmental conditions, values perceived by sensors, and the state of actuators.
+We define the data space by means of the four variables allowing for managing time described above and a _finite_ set $\mathrm{Var}$ of variables carrying all quantities of the system.
 Without loosing generality, we can assume that each variable $x$ takes values over some domain $D_x$ that is either a finite set, or a compact subset of $\mathbb{R}$.
 Moreover, as the set of variables is finite, we can always assume it to be ordered.
 
