@@ -3,8 +3,7 @@ The **repressilator** network consists in several genes forming a directed cycle
 
 # General setting
 
-As in "Herbach et al: ''Inferring gene regulatory networks from single-cell data: a mechanistic approach'',
-BMC Systems Biology (2017) 11:105", we model the regulatory network as follows: 
+Following [Herbach et al.](https://bmcsystbiol.biomedcentral.com/articles/10.1186/s12918-017-0487-0), we model the regulatory network as follows: 
 * we adopt the "two state model" of gene expression, where the gene promoter can be either active or inactive, 
 * we consider both mRNA molecules, which can be transcribed only during the active period, and proteins,
 * we specify the system by means of chemical reactions.
