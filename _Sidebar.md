@@ -14,6 +14,6 @@
 
 
 6. [Case studies](https://github.com/stark-tool/Bio-STARK/wiki/case-studies)
-   * [The repressilator](https://github.com/stark-tool/Bio-STARK/wiki/the-repressilator)
-   * [The engine system](https://github.com/stark-tool/Bio-STARK/wiki/the-isocitrate-dehydrogenase-regulatory-system)
+   * [The Repressilator](https://github.com/stark-tool/Bio-STARK/wiki/the-repressilator)
+   * [The Isocitrate-Dehydrogenase-Regulatory-system](https://github.com/stark-tool/Bio-STARK/wiki/the-isocitrate-dehydrogenase-regulatory-system)
   
