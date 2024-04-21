@@ -149,7 +149,7 @@ We use expressions $\mathtt{exp}$ to define distances between two evolution sequ
 Specifically: 
 $$<^{\rho}(S_1,S_2,\tau) = W(m_{\rho,\tau})(S_{1}^{\tau},S_{2}^{\tau})$$ 
 $$>^{\rho}(S_1,S_2,\tau) = W(m_{\rho,\tau})(S_{2}^{\tau},S_{1}^{\tau})$$ 
-where $S_x^\tau$ denotes the distribution reached at time $\tau$ in the evolution sequence $S_x$.
+where $S_x^\tau$ denotes the distribution reached at time point $\tau$ in the evolution sequence $S_x$.
 We remark that since the ground distance $m_{\rho,\tau}$ is a hemimetric, in general the results of the computation of the two atomic expressions will be different (as hemimetrics are pseudometrics that are not necessarily symmetric).
 
 * Then we provide three _temporal expression_ operators, namely $F^{I}$, $G^{I}$ and $U^{I}$, allowing for the evaluation of minimal and maximal distances over a given time-points interval.
