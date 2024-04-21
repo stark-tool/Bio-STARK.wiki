@@ -7,7 +7,41 @@ Following [Herbach et al.](https://bmcsystbiol.biomedcentral.com/articles/10.118
 * we adopt the "two state model" of gene expression, where the gene promoter can be either active or inactive, 
 * we consider both mRNA molecules, which can be transcribed only during the active period, and proteins,
 * we specify the system by means of chemical reactions.
+
 We model a network with 3 genes.
+
+For $i=1, 2, 3$ we have the following variables that will allow us to model the status of such a kind of system:
+    $G_i$: models the inactive promoter, Gi is 1 if the promoter is inactive, otherwise Gi is 0.
+    $AG_i$: models the active promoter, AGi is 1 if the promoter is active, otherwise AGi is 0.
+      Clearly, it always holds that: Gi + AGi = 1.
+    Xi: amount of mRNA molecules.
+    Zi: amount of proteins.
+    koni: rate constant of gene i activation
+    koffi: rate constant of gene i deactivation
+    s0i: rate constant of transcription
+    s1i: rate constant of translation
+    d0i: rate constant of mRNA degradation
+    d1i: rate constant of protein degradation.
+    It holds that koffi >> koni and koffi >> d0i, so that mRNA is transcribed in "burst".
+
+    
+
+    SPECIFYING THE TWO STATE MODEL OF THE REPRESSILATOR WITH CHEMICAL REACTIONS
+
+    As in "Herbach et al: ''Inferring gene regulatory networks from single-cell data: a mechanistic approach'',
+    BMC Systems Biology (2017) 11:105", we use chemical reactions for specifying the repressilator in the two state
+    model approach.
+    In particular, reactions model the following dynamics:
+    - activation of the promoter, modelled by reaction Gi -- koni --> AGi
+    - deactivation of the promoter, modelled by reaction AGi -- koffi --> Gi,
+    - transcritpion, modelled by reaction AGi -- s0i --> Xi + AGi,
+    - translation, modelled by reaction Xi -- s1i --> Xi + Zi,
+    - mRNA degradation, modelled by reaction Xi -- d0i --> empty set,
+    - protein degradation, modelled by reaction Zi -- d1i --> empty set.
+    Therefore, for each gene we have 6 reactions.
+    Clearly, Xi and Zi are not conserved quantities, whereas Gi and AGi satisfy the conservation relation Gi + AGi = 1.
+    The value of Z1, Z2, Z3 will impact on kon1, kon2, kon3, thus realising gene interaction.
+
 
 
 ## Description of the system
