@@ -14,6 +14,6 @@
 
 
 6. [Case studies](https://github.com/stark-tool/Bio-STARK/wiki/case-studies)
-   * [The single vehicle scenario](https://github.com/stark-tool/Bio-STARK/wiki/the-single-vehicle-scenario)
-   * [The engine system](https://github.com/quasylab/jspear/wiki/the-engine-system)
+   * [The repressilator](https://github.com/stark-tool/Bio-STARK/wiki/the-repressilator)
+   * [The engine system](https://github.com/stark-tool/Bio-STARK/wiki/the-isocitrate-dehydrogenase-regulatory-system)
   
