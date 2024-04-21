@@ -184,7 +184,7 @@ Summarising, by means of expressions we can measure the differences between evol
 We use a **perturbation** to represent the effects of unpredictable, unreliable, or even malicious (like cyber-physical attacks) events on the current state of the system.
 Hence, we model it as a function that maps a data state into a distribution over data states.
 To account for possibly repeated, or different effects in time of a single perturbation, we make their definition also time-dependent.
-Informally, we can think of a perturbation function as a list of mappings in which the $i$-th element describes the effects at time $i$.
+Informally, we can think of a perturbation function as a list of mappings in which the $i$-th element describes the effects at time point $i$.
 
 To model perturbations, we offer the following simple language:
 
@@ -196,9 +196,9 @@ $$
 where:
 * $\mathtt{nil}$ is the perturbation with _no effects_;
 
-* $\mathtt{f}@\tau$ is an _atomic perturbation_, i.e., a function $\mathtt{f}$ that maps a data state to a distribution over data states, and that is applied precisely after $\tau$ time pointss from the current instant;
+* $\mathtt{f}@\tau$ is an _atomic perturbation_, i.e., a function $\mathtt{f}$ that maps a data state to a distribution over data states, and that is applied precisely after $\tau$ time points from the current instant;
 
-* $\mathtt{p}_1 ; \mathtt{p}_2$ is a _sequential perturbation_, i.e., perturbation $\mathtt{p}_2$ is applied at the time step subsequent to the (final) application of $\mathtt{p}_1$;
+* $\mathtt{p}_1 ; \mathtt{p}_2$ is a _sequential perturbation_, i.e., perturbation $\mathtt{p}_2$ is applied at the time point subsequent to the (final) application of $\mathtt{p}_1$;
 
 * $\mathtt{p}^n$ is an _iterated perturbation_, i.e., perturbation $\mathtt{p}$ is applied for a total of $n$ times.
 
