@@ -44,7 +44,7 @@ and a _finite_ set $\mathrm{Var}$ of variables carrying all quantities of the sy
 Without loosing generality, we can assume that each variable $x$ takes values over some domain $D_x$ that is either a finite set, or a compact subset of $\mathbb{R}$.
 Moreover, as the set of variables is finite, we can always assume it to be ordered.
 
-Elements in a data space are then $n$-ples of the form $(v_1,\dots,v_n)$, with $v_i \in D_{x_i}$, which can be also identified by means of functions $\mathbf{d} \colon \mathrm{Var} \to \mathbb{R}$ from variables to values, with $\mathbf{d}(x) \in D_x$ for all $x \in \mathrm{Var}$. 
+Elements in a data space are then $(n+4)$-ples of the form $(t_1,,\dots,t_4,v_1,\dots,v_n)$, with $v_i \in D_{x_i}$, which can be also identified by means of functions $\mathbf{d} \colon \{timeStep,timeReal,timeDelta,granularity\} \cup \mathrm{Var} \to \mathbb{R}$ from variables to values, with $\mathbf{d}(x) \in D_x$ for all $x \in \mathrm{Var}$. 
 Each function $\mathbf{d}$ identifies a particular configuration of the data in the data space, and it is thus called a **data state**.
 
 
