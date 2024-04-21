@@ -26,12 +26,12 @@ For $i=1, 2, 3$ we have the following variables that will allow us to model the 
 
 Then we have the following reactions:
 
-* activation of the promoter, modelled by reaction $G_i$ --$kon_{i}$ --> $AG_i$.
-* deactivation of the promoter, modelled by reaction AGi -- koffi --> Gi,
-* transcritpion, modelled by reaction AGi -- s0i --> Xi + AGi,
-* translation, modelled by reaction Xi -- s1i --> Xi + Zi,
-* mRNA degradation, modelled by reaction Xi -- d0i --> empty set,
-* protein degradation, modelled by reaction Zi -- d1i --> empty set.
+* activation of the promoter, modelled by reaction $G_i$ -- $kon_{i}$ --> $AG_i$.
+* deactivation of the promoter, modelled by reaction $AG_i$ -- $koff_{i}$ --> $G_i$ ,
+* transcritpion, modelled by reaction $AG_i$ -- $s_{0,i}$ --> $X_i$ + $AG_i$,
+* translation, modelled by reaction $X_i$ -- $s_{1,i}$ --> Xi + $Z_i$,
+* mRNA degradation, modelled by reaction $X_i$ -- $d_{0,i}$ --> empty set,
+* protein degradation, modelled by reaction $Z_i$ -- $d_{1,i}$ --> empty set.
 
 Clearly, it always holds that: $G_i$ + $AG_i$ = 1.
 
