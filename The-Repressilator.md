@@ -33,27 +33,16 @@ Then we have the following reactions:
 * mRNA degradation, modelled by reaction $X_i$ -- $d_{0,i}$ --> empty set,
 * protein degradation, modelled by reaction $Z_i$ -- $d_{1,i}$ --> empty set.
 
-Clearly, it always holds that: $G_i$ + $AG_i$ = 1.
-
-    It holds that koffi >> koni and koffi >> d0i, so that mRNA is transcribed in "burst".
+Clearly, $X_i$ and $Z_i$ are not conserved quantities, whereas Gi and AGi satisfy the conservation relation Gi + AGi = 1.
+    
+The value of $Z_1$, $Z_2$, $Z_3$ will impact on $kon_{1}$, $kon_{2}$, $kon_{3}$, thus realising gene interaction.
+    
+It holds that $koff_{i}$ >> $kon_{i}$ and $koff_{i}$ >>$d_{0,i}$, so that mRNA is transcribed in "burst".
 
     
 
-    SPECIFYING THE TWO STATE MODEL OF THE REPRESSILATOR WITH CHEMICAL REACTIONS
-
-    As in "Herbach et al: ''Inferring gene regulatory networks from single-cell data: a mechanistic approach'',
-    BMC Systems Biology (2017) 11:105", we use chemical reactions for specifying the repressilator in the two state
-    model approach.
-    In particular, reactions model the following dynamics:
-    - activation of the promoter, modelled by reaction $G_i$ -- $kon_{I}$ --> $AG_i$
-    - deactivation of the promoter, modelled by reaction AGi -- koffi --> Gi,
-    - transcritpion, modelled by reaction AGi -- s0i --> Xi + AGi,
-    - translation, modelled by reaction Xi -- s1i --> Xi + Zi,
-    - mRNA degradation, modelled by reaction Xi -- d0i --> empty set,
-    - protein degradation, modelled by reaction Zi -- d1i --> empty set.
-    Therefore, for each gene we have 6 reactions.
-    Clearly, Xi and Zi are not conserved quantities, whereas Gi and AGi satisfy the conservation relation Gi + AGi = 1.
-    The value of Z1, Z2, Z3 will impact on kon1, kon2, kon3, thus realising gene interaction.
+   
+    
 
 
 
