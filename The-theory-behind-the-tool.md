@@ -77,6 +77,7 @@ To avoid Zeno behaviours we assume that all occurrences of process variables app
 ### Effects on the data state
 
 Actions performed by a process can be abstracted in terms of the **effects** they have on the data state, i.e., via _substitutions_ of the form $\theta = [x_{i_1}\leftarrow v_{i_1},\ldots, x_{i_k}\leftarrow v_{i_k}]$, also denoted by $\overline{x}\leftarrow \overline{v}$ for $\overline{x}=x_{i_1},\ldots,x_{i_k}$ and $\overline{v}=v_{i_1},\ldots,v_{i_k}$. 
+Notice that variables modelling time are not considered by effects.
 Since process operations on data and expressions are assumed to be measurable, we can model the effects as measurable functions $\theta \colon D \to D$ such that $\theta(\mathbf{d}) = \mathbf{d}[\overline{x}=\overline{v}]$ whenever $\theta = \overline{x} \leftarrow \overline{v}$.
 We denote by $\Theta$ the set of effects.
 The behaviour of a process can then be defined by means of a function $\mathsf{pstep}$ that given a process $P$ and a data state $\mathbf{d}$ yields a discrete distribution over the pairs effect-process.
