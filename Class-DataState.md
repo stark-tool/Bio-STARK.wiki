@@ -1,19 +1,26 @@
-The package contains the following classes and interfaces:
+This class implementing data states has six private instance variables: 
 
-* Class [DataState](https://github.com/stark-tool/Bio-STARK/wiki/CLass-DataState/) models [_data states_](https://github.com/stark-tool/Bio-STARK/wiki/the-theory-behind-the-tool#modelling-the-data-space), where a data state consists in the _current value_ and the admissible range of values of data. 
-A data state is used as a component of a system configuration (i.e. a [SystemState](https://github.com/stark-tool/Bio-STARK/wiki/Interface-SystemState)).
+* **data**, which is an array hosting the values of the data. 
 
-* Record [DataRange](https://github.com/stark-tool/Bio-STARK/wiki/Record-DataRange/) models _value ranges_, where a value range consists in the _range of values_ that can be assumed by a datum.
+* **dataRange**, which is an array hosting the value ranges of the data.
 
-* Class [DataStateUpdate](https://github.com/stark-tool/Bio-STARK/wiki/Class-Data-State-Update/) models _updates_ on data states, where an update consists in the assignment of a new value to a datum.
+* **timeStep**, which represents the last time point that was reached.
 
-* Enum [RelationOperator](https://github.com/stark-tool/Bio-STARK/wiki/Enum-Relation-Operator/) models classical _ordering relations_ over reals.
+* **granularity**, which represents the time interval between two observations.
 
-* Interface [DataStateFunction](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Data-State-Function/) specifies _random functions_ from data states to data states.
+* **timeReal**, which represents the time elapsed since the starting of the computation.
 
-* Interface [DataStateExpression](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Data-State-Expression/) specifies _expressions_ over data states.
+* **timeDelta**, which represents the duration of the current computation step.
 
-* Interface [DataStateRandomExpression](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Data-State-Random-Expression/) specifies _random expressions_ over data states.
+All constructors exploit method **apply** of [DataRange](https://github.com/quasylab/jspear/wiki/Record-DataRange) to ensure that the value of all data fall in the admitted ranges. 
 
+The class offers the following public methods:
+
+* **apply**, which returns a new data state obtained by applying a given list of updates (i.e. a list of [DataStateUpdate](https://github.com/quasylab/jspear/wiki/Class-Data-State-Update)) to the current data state.
+* **set**, which allows for assigning a new value to a given datum.
+* **get**, which allows for reading the value of a given datum.
+* **size**, which returns the cardinality of data in the data state.
+
+The class offers several public static methods (**greaterThan**, **greaterOrEqualThan**, **lessThan**, **lessOrEqualThan**, and **equalsTo**), which return predicates over data states allowing for comparing a given datum with a given value. 
 
 
