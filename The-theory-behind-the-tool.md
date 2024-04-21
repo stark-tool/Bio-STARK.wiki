@@ -2,18 +2,13 @@ Stochastic simulation is fundamental in system biology, since it allows for capt
 These _perturbations_ might be due to an unpredictable environment; to a dynamic, noisy, behaviour of the system itself; or even to the lack of knowledge on the exact behaviour of, e.g., a disease.
 Moreover, the complex behaviour of systems arises from the interaction of their numerous components: malfunctioning or corruption of these interactions may originate in severe diseases, such as cancer or diabetes.
 It is then crucial to study the effects of perturbations on a system, and whether the system maintains its nominal behaviour in spite of their presence.
-Hence, we need provide the BIO-STARK tool
+We have introduced BIO-STARK with this exact purpose.
 
 
-Cyber-Physical Systems (CPSs) are characterised by the interaction of various _agents_ operating in a highly changing and, sometimes, unpredictable _environment_.
-For instance, the dynamic physical environmental processes can only be approximated in order to become computationally tractable; some agents may appear, disappear, or become temporarily unavailable, thus causing faults or conflicts; sensors readings may be affected by measurement errors and approximations; etc.
-This means that the behaviour of the agents in a CPS is inherently subject to uncertainty and perturbations.
-On top of that, there is a class of security threats which is unique to CPSs, namely cyber-physical attacks: for instance, an attacker can induce a series of perturbations in the sensed data in order to entail unexpected, hazardous, behaviour of the system.
-It is therefore fundamental to develop formal tools allowing us to specify and analyse the behaviour of a CPS-like system, as well as to verify whether it is _robust against perturbations_, i.e., whether the system is able to function correctly even in the presence of perturbations.
+BIO-STARK is an evolution of tool [_STARK_](https://github.com/quasylab/jspear), which was proposed for the specification, analysis and verification of robustness properties of Cyber-Physical Systems (CPSs).
 
-We have introduced STARK with this exact purpose.
 
-The core of STARK is constituted by the [_evolution sequence model_](https://doi.org/10.46298/lmcs-19%283:2%292023) for the representation of systems behaviour, and on the [_Robustness Temporal Logic_](https://arxiv.org/abs/2212.11158) (_RobTL_) for the specification of robustness properties.
+As in the case of STARK, the core of BIO-STARK is constituted by the [_evolution sequence model_](https://doi.org/10.46298/lmcs-19%283:2%292023) for the representation of systems behaviour, and on the [_Robustness Temporal Logic_](https://arxiv.org/abs/2212.11158) (_RobTL_) for the specification of robustness properties.
 
 In the bibliographical references reported at the end of this page, we have argued that, using the evolution sequence model, the study of robustness boils down to being able to measure both, the effect of **perturbations** on the behaviour of a given system, and the capability of a (perturbed) system to fulfill its original tasks.
 To this end, we make use of a **distance over distributions on data states**, measuring their differences with respect to a given target, and then we exploit the operators of RobTL to analyse the evolution of this distance on the evolution sequences, while possibly taking into consideration _different objectives and perturbations in time_.
