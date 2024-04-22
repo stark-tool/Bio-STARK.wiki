@@ -99,11 +99,11 @@ public static Perturbation itZ1TranslRate(double x, int w1, int w2, int replica)
 
    return new IterativePerturbation(replica, new SequentialPerturbation(
 
-                  new AtomicPerturbation(w1,(rg,ds)->ds.apply(upd_s11(rg,ds,x))), 
+    new AtomicPerturbation(w1,(rg,ds)->ds.apply(upd_s11(rg,ds,x))), 
 
-                  new AtomicPerturbation(w2,(rg,ds)->ds.apply(upd_s11(rg,ds,-x))))
+    new AtomicPerturbation(w2,(rg,ds)->ds.apply(upd_s11(rg,ds,-x))))
 
-        ); 
+   ); 
 
 }
 
