@@ -241,20 +241,12 @@ Technically, <code>distanceZi</code> is an atomic distance in the sense that it 
 
 
 ## The properties we want to analyse
-
-
-
-            We conclude EXPERIMENT #2 by using the model checker.
-            First we define the distances <code>distanceZi</code>, as instances of <code>MaxIntervalDistanceExpression</code>.
-            Each <code>distanceZi</code> evaluates <code>atomicZi</code> in all time-points and returns the max value.
-            Then we define the distance expression <code>distanceMaxZ1Z2Z3</code>, which returns the maximal value
-            among those returned by three distances defined above.
-            Then, we define a robustness formula, in particular an atomic formula, namely an instance of
-            <code>AtomicRobustnessFormula</code>.
-            This formula will be evaluated on the evolution sequence <code>sequence</code> and expresses that the
-            distance, expressed by expression distance <code>distanceMaxZ1Z2Z3</code> between that evolution
-            sequence and the evolution sequence obtained from it by applying the perturbation returned by method
-            <code>itZ1TranslRate(x)</code>, is below a given threshold.
+We conclude EXPERIMENT #2 by using the model checker.
+First we define the distances <code>distanceZi</code>, as instances of <code>MaxIntervalDistanceExpression</code>.
+Each <code>distanceZi</code> evaluates <code>atomicZi</code> in all time-points and returns the max value.
+Then we define the distance expression <code>distanceMaxZ1Z2Z3</code>, which returns the maximal value among those returned by three distances defined above.
+Then, we define a robustness formula, in particular an atomic formula, namely an instance of <code>AtomicRobustnessFormula</code>.
+This formula will be evaluated on the evolution sequence <code>sequence</code> and expresses that the distance, expressed by expression distance <code>distanceMaxZ1Z2Z3</code> between that evolution sequence and the evolution sequence obtained from it by applying the perturbation returned by method <code>itZ1TranslRate(x)</code>, is below a given threshold.
 
              
 
