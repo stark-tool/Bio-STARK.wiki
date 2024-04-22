@@ -242,33 +242,21 @@ Therefore, the distances are evaluated, time-point by time-point, over evolution
 
 
 ## The properties we want to analyse
-We conclude EXPERIMENT #2 by using the model checker.
-First we define the distances <code>distanceZi</code>, as instances of <code>MaxIntervalDistanceExpression</code>.
+We employ the model checker of BIO-STARK in order to verify a robustness property of the repressilator.
+In particular, we want to check to which extend the system is robust in protein level with respect to protein translation deregulation.
+
+Protein translation deregulation is modelled through the perturbation given by <code>itZ1TranslRate</code>, with parameters 
+<code>replica</code>=5, <code>w1</code>=50, <code>w2</code>=50, which implies that the perturbations terminates its effects after 500 time points.
+
+In order to check whether the perturbed systems re-aligns with the nominal one, we measure a distance between them in the interval [800,900], and we check whether this distance is below a given threshold.
+The distance corresponds to the maximal distance, in all points in the interval [800,900], with respect to the level of all proteins.
+
+Technically, first we define the distances <code>distanceZi</code>, for i=1,2,3, as instances of [MaxIntervalDistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Class-MaxIntervalDistanceExpression).
 Each <code>distanceZi</code> evaluates <code>atomicZi</code> in all time-points and returns the max value.
 Then we define the distance expression <code>distanceMaxZ1Z2Z3</code>, which returns the maximal value among those returned by three distances defined above.
 Then, we define a robustness formula, in particular an atomic formula, namely an instance of <code>AtomicRobustnessFormula</code>.
 This formula will be evaluated on the evolution sequence <code>sequence</code> and expresses that the distance, expressed by expression distance <code>distanceMaxZ1Z2Z3</code> between that evolution sequence and the evolution sequence obtained from it by applying the perturbation returned by method <code>itZ1TranslRate(x)</code>, is below a given threshold.
-
-             
-
-
-            DistanceExpression distanceZ1 = new MaxIntervalDistanceExpression(
-                    atomicZ1,
-                    leftBound,
-                    rightBound
-            );
-
-            DistanceExpression distanceZ2 = new MaxIntervalDistanceExpression(
-                    atomicZ2,
-                    leftBound,
-                    rightBound
-            );
-
-            DistanceExpression distanceZ3 = new MaxIntervalDistanceExpression(
-                    atomicZ3,
-                    leftBound,
-                    rightBound
-            );
+           
 
 
             DistanceExpression dMax = new MaxDistanceExpression(
@@ -282,30 +270,16 @@ This formula will be evaluated on the evolution sequence <code>sequence</code> a
                     900
             );
 
-
-
             double THRESHOLD = 0.04;
 
-            //RobustnessFormula robF = new AtomicRobustnessFormula(itZ1TranslRate(x,w1,w2,replica),
-            //        intdMax,
-            //        RelationOperator.LESS_OR_EQUAL_THAN,
-            //        THRESHOLD);
+            RobustnessFormula robF = new AtomicRobustnessFormula(itZ1TranslRate(x,w1,w2,replica),
+                    intdMax,
+                    RelationOperator.LESS_OR_EQUAL_THAN,
+                    THRESHOLD);
 
-
-            RobustnessFormula robustF;
-            for(double thresholdV = 0.08; thresholdV<0.21 ; thresholdV = thresholdV + 0.01){
-                robustF = new AtomicRobustnessFormula(itZ1TranslRate(x,w1,w2,replica),
-                        intdMax,
-                        RelationOperator.LESS_OR_EQUAL_THAN,
-                        thresholdV);
-                TruthValues value1 = new ThreeValuedSemanticsVisitor(rand,50,1.96).eval(robustF).eval(1, 0, sequence);
-                System.out.println(" ");
-                System.out.println("\n robustF evaluation at " + thresholdV + ": " + value1);
-            }
-
-            //TruthValues value1 = new ThreeValuedSemanticsVisitor(rand,50,1.96).eval(robF).eval(5, 0, sequence);
-            //System.out.println(" ");
-            //System.out.println("\n robF evaluation at 0: " + value1);
+            TruthValues value1 = new ThreeValuedSemanticsVisitor(rand,50,1.96).eval(robF).eval(5, 0, sequence);
+            System.out.println(" ");
+            System.out.println("\n robF evaluation at 0: " + value1);
 
 
 
