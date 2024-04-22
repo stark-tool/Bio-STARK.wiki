@@ -97,7 +97,7 @@ We consider the static method _itZ1TranslRate_ returning a [perturbation](https:
  
      public static Perturbation itZ1TranslRate(double x, int w1, int w2, int replica){
 
-           return new IterativePerturbation(replica, new SequentialPerturbation_(
+           return new IterativePerturbation(replica, new SequentialPerturbation(
     
                         new AtomicPerturbation(w1,(rg,ds) -> ds.apply(upd_s11(rg,ds,x))) , 
     
@@ -115,9 +115,7 @@ The perturbation is cyclic: for _replica_ times, it has no effect for the first 
 The method _sample_ of [SystemState](https://github.com/stark-tool/Bio-STARK/wiki/Class-System-State) implements the simulator.
 The following code allows us to simulate a nominal and a perturbed evolution sequence.
 Both sequences consists in a sequence of 1000 sampled sets of cardinality 100 of configurations, with the first sample set containing 100 copies of _system_.
-For readability, in the figures we represent each distribution
-with the average value assumed in it by Z1, Z2, Z3. While in Bio-STARK the parameters
-x, a, b can be randomised at each cycle, we fixed them to have reproducible results
+The average valued obtained in each sample set for $Z_1$, $Z_2$, $Z_3$, $X_1$, $X_2$, $X_3$ are stored in .csv files. 
 
             int N = 1000;
             double x = -3.0; 
@@ -125,7 +123,7 @@ x, a, b can be randomised at each cycle, we fixed them to have reproducible resu
             int w2=50;
             int replica= 5;
 
-ArrayList<DataStateExpression> F = new ArrayList<>();
+            ArrayList<DataStateExpression> F = new ArrayList<>();
             F.add(ds->ds.get(G1));
             F.add(ds->ds.get(AG1));
             F.add(ds->ds.get(X1));
