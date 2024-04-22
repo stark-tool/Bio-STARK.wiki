@@ -1,7 +1,6 @@
 
 The **repressilator** network consists in several genes forming a directed cycle of _negative interactions_.
 
-# General setting
 
 ## Description of the system
 
@@ -49,8 +48,8 @@ $d_{1,i}=1$,then
 
 $$
 kon_{i} =
-\frac{k_{0,i} + k_{1,i} \exp{(\beta_i + \sum_{j=1}^{3} \theta_{j,i}Z{j}})}
-{1 + k_{1,i} \exp{(\beta_i + \sum_{i=1}^{3} \theta_{j,i} Z{j}})}
+\frac{k_{0,i} + k_{1,i} \exp{(\beta_i + \Sigma_{j=1}^{3} \theta_{j,i}Z{j}})}
+{1 + k_{1,i} \exp{(\beta_i + \Sigma_{i=1}^{3} \theta_{j,i} Z{j}})}
 $$
 
  with
