@@ -196,11 +196,13 @@ The average valued obtained in each sample set for $Z_1$, $Z_2$, $Z_3$, $X_1$, $
 
 By using BIO-STARK module for the evaluation of distances we can compare the behaviour of the nominal and the perturbed system with respect to the protein level.
 
-The following lines of code first defines three atomic distances between evolution sequences, named <code>atomicZi</code> for i=1,2,3. Then, these distances are evaluated, time-point by time-point, over evolution sequence <code>sequence</code> and its perturbed version <code>sequence_p</code> defined above.
+We define the [perturbed evolution sequence](https://github.com/stark-tool/Bio-STARK/wiki/Class-PerturbedEvolutionSequence) <code>sequence_p</code>, obtained from <code>sequence</code> by applying the perturbation defined above.
+
+Then, we define three atomic distances between evolution sequences, named <code>atomicZi</code> for I=1,2,3, which,  Then, these distances are evaluated, time-point by time-point, over evolution sequence <code>sequence</code> and its perturbed version <code>sequence_p</code>.
 Finally, the time-point to time-point values of the distances are stored in .csv files.
 Technically, <code>distanceZi</code> is an atomic distance in the sense that it is an instance of
-            class <code>AtomicDistanceExpression</code>, which consists in a data state expression,
-            which maps a data state to a number, or rank, and a binary operator. As already discussed, in this case,
+            class [AtomicDistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Class-AtomicDistanceExpression), which consists in a data state expression,
+            which maps a data state to a number, or rank, and a binary operator. In this case,
             given two configurations, the data state expression allow us to get the normalised value of protein Zi,
             which is a value in [0,1], from both configuration, and the binary operator gives us their difference, which,
             intuitively, is the difference with respect to the level of Zi between the two configurations.
