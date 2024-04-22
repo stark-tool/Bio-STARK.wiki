@@ -113,18 +113,18 @@ The perturbation is cyclic: for _replica_ times, it has no effect for the first 
 
 ## Simulation
 
-_int N = 1000;_
+            int N = 1000;
 
-_double x = -3.0; _
+            double x = -3.0; 
             
-_int w1=50;_
-      
-_int w2=50;_
+            int w1=50;
+                   
+            int w2=50;
 
-_int replica= 5;_
+            int replica= 5;
 
 
-double[][] plot_z1 = new double[N][1];
+            double[][] plot_z1 = new double[N][1];
             double[][] plot_z2 = new double[N][1];
             double[][] plot_z3 = new double[N][1];
 
