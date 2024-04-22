@@ -97,13 +97,13 @@ We consider the static method _itZ1TranslRate_ returning a [perturbation](https:
  
 _public static Perturbation itZ1TranslRate(double x, int w1, int w2, int replica)_ {
 
-_return new IterativePerturbation(replica, new SequentialPerturbation_(
+  _return new IterativePerturbation(replica, new SequentialPerturbation_(
     
-_new AtomicPerturbation(w1,(rg,ds) -> ds.apply(upd_s11(rg,ds,x)))_, 
+    _new AtomicPerturbation(w1,(rg,ds) -> ds.apply(upd_s11(rg,ds,x)))_, 
     
-_new AtomicPerturbation(w2,(rg,ds) -> ds.apply(upd_s11(rg,ds,-x))))_
+    _new AtomicPerturbation(w2,(rg,ds) -> ds.apply(upd_s11(rg,ds,-x))))_
    
-_);_
+  _);_
 
 _}_
 
