@@ -113,12 +113,11 @@ The perturbation is cyclic: for _replica_ times, it has no effect for the first 
 
 ## Simulation
 
-            int N = 1000;
+By exploiting method _sample_ of [SystemState](https://github.com/stark-tool/Bio-STARK/wiki/Class-System-State), 
 
+            int N = 1000;
             double x = -3.0; 
-            
-            int w1=50;
-                   
+            int w1=50; 
             int w2=50;
 
             int replica= 5;
