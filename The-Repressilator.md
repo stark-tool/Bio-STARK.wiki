@@ -206,7 +206,11 @@ Technically, <code>distanceZi</code> is an atomic distance in the sense that it 
             intuitively, is the difference with respect to the level of Zi between the two configurations.
             This distance will be lifted to two sample sets of configurations, those obtained from <code>sequence</code> and
             <code>sequence_p</code> at the same step.
-            */
+            
+
+            int scale=5;
+            EvolutionSequence sequence_p = sequence.apply(itZ1TranslRate(x, w1, w2, replica),0,scale);
+
 
             int leftBound = 0;
             int rightBound = 1000;
@@ -222,7 +226,6 @@ Technically, <code>distanceZi</code> is an atomic distance in the sense that it 
             double[][] direct_evaluation_atomic_Z2 = new double[rightBound-leftBound][1];
             double[][] direct_evaluation_atomic_Z3 = new double[rightBound-leftBound][1];
 
-            /*
 
             for (int i = 0; i<(rightBound-leftBound); i++){
                 direct_evaluation_atomic_Z1[i][0] = atomicZ1.compute(i+leftBound, sequence, sequence_p);
