@@ -95,17 +95,16 @@ The first sample set consists in _size_ copies of _system_, the others will be c
 
 We consider the static method _itZ1TranslRate_ returning a [perturbation](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Perturbation):
  
-_public static Perturbation itZ1TranslRate(double x, int w1, int w2, int replica)_ {
+     public static Perturbation itZ1TranslRate(double x, int w1, int w2, int replica){
 
-  _return new IterativePerturbation(replica, new SequentialPerturbation_(
+           return new IterativePerturbation(replica, new SequentialPerturbation_(
     
-    _new AtomicPerturbation(w1,(rg,ds) -> ds.apply(upd_s11(rg,ds,x)))_ , 
+                        new AtomicPerturbation(w1,(rg,ds) -> ds.apply(upd_s11(rg,ds,x))) , 
     
-    _new AtomicPerturbation(w2,(rg,ds) -> ds.apply(upd_s11(rg,ds,-x))))_
-   
-  _);_
+                        new AtomicPerturbation(w2,(rg,ds) -> ds.apply(upd_s11(rg,ds,-x)))
+          );
 
-_}_
+     }
 
 The method returns a perturbation that affects the translation rate $s_{1,1}$ of gene 1. 
 The perturbation is cyclic: for _replica_ times, it has no effect for the first $w_{1}$ time points, i.e., the system behaves regularly, then in the subsequent $w_{2}$ time points, $s_{1,1}$ is decremented by $x$, which impacts directly on the evolution of $Z_1$ and, through interactions, on $Z_2$ and $Z_3$.
