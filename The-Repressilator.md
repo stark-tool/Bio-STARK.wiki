@@ -46,10 +46,11 @@ $s_{0,i}=250$,
 $s_{1,i}=7$,
 $d_{0,i}=1$,
 $d_{1,i}=1$,then 
-$kon_{i} =
-\frac{k_{0,i} + k_{1,i} \exp{(\beta_i + \sum_{j=1}^{3} \theta_{j,i}\Z{j}})}
-{1 + k_{1,i} \exp{(\beta_i + \sum_{i=1}^{3} \theta_{j,i} \Z{j}})}$ with
-$\theta_{j,i} = -10$ for 
+$$kon_{i} =
+\frac{k_{0,i} + k_{1,i} \exp{(\beta_i + \sum_{j=1}^{3} \theta_{j,i}Z{j}})}
+{1 + k_{1,i} \exp{(\beta_i + \sum_{i=1}^{3} \theta_{j,i} Z{j}})}$ with
+$\theta_{j,i} = -10$$
+ for 
 $(j,i)=(1,2),(2,3),(3,1)$.
 
     
