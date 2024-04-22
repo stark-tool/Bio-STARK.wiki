@@ -74,11 +74,11 @@ A system modelling a network with 3 genes is an instance of [TimedSystem](https:
             TimedSystem system = new TimedSystem(controller, (rg, ds) -> ds.apply(selectAndApplyReaction(rg, ds)), state, ds -> selectReactionTime(rand,ds));
 
 
-Essentially, _system_ an instance of [TimedSystem](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem) such that:
+Essentially, <code>system</code> an instance of [TimedSystem](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem) such that:
 * the controller does nothing, therefore it is an instance of [NilController](https://github.com/stark-tool/Bio-STARK/wiki/Class-NilController);
-* the environment is the [function over data states](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Data-State-Function) returned by static method _selectAndApplyReaction_. The function selects the next reaction according to Gillespie Algorithm and modifies the state accordingly, namely by adding products, removing reactants and adjusting the rate constant of promoters' activation according to the new value of proteins (which may be reactants or products of reactions);
-* the function selecting the next reaction time is the [expression over data states](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Data-State-Expression) returned by static method _selectReactionTime_. This expression selects the reaction time according to Gillespie algorithm;
-* the initial state is the [data state](https://github.com/stark-tool/Bio-STARK/wiki/Data-States) returned by static method _getInitialState_.
+* the environment is the [function over data states](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Data-State-Function) returned by static method <code>selectAndApply</code>. The function selects the next reaction according to Gillespie algorithm and modifies the state accordingly, namely by adding products, removing reactants and adjusting the rate constant of promoters' activation according to the new value of proteins (which may be reactants or products of reactions);
+* the function selecting the next reaction time is the [expression over data states](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Data-State-Expression) returned by static method <code>selectReactionTime</code>. This expression selects the reaction time according to Gillespie algorithm;
+* the initial state is the [data state](https://github.com/stark-tool/Bio-STARK/wiki/Data-States) returned by static method <code>getInitialState</code>.
 
 Then we create an [evolution sequence](https://github.com/stark-tool/Bio-STARK/wiki/Class-EvolutionSequence):
 
@@ -86,9 +86,9 @@ Then we create an [evolution sequence](https://github.com/stark-tool/Bio-STARK/w
 
             EvolutionSequence sequence = new EvolutionSequence(rand, rg -> system, size);
 
-Variable _size_ gives the number of runs that are used to obtain the evolution sequence.
-More in detail, _sequence_ is a sequence of [sample sets](https://github.com/stark-tool/Bio-STARK/wiki/Class-SampleSet) of system [configurations](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem), where each sample set has cardinality _size_
-The first sample set consists in _size_ copies of _system_, the others will be created on demand.
+Variable <code>size</code> gives the number of runs that are used to obtain the evolution sequence.
+More in detail, <code>sequence</code> is a sequence of [sample sets](https://github.com/stark-tool/Bio-STARK/wiki/Class-SampleSet) of system [configurations](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem), where each sample set has cardinality <code>size</code>
+The first sample set consists in <code>size</code> copies of <code>system</code>, the others will be created _on demand_, for instance when we simulate the system
             
            
 ## Perturbing the system
@@ -107,7 +107,7 @@ We consider the static method _itZ1TranslRate_ returning a [perturbation](https:
      }
 
 The method returns a perturbation that affects the translation rate $s_{1,1}$ of gene 1. 
-The perturbation is cyclic: for _replica_ times, it has no effect for the first $w_{1}$ time points, i.e., the system behaves regularly, then in the subsequent $w_{2}$ time points, $s_{1,1}$ is decremented by $x$, which impacts directly on the evolution of $Z_1$ and, through interactions, on $Z_2$ and $Z_3$.
+The perturbation is cyclic: for <code>replica</code> times, it has no effect for the first <code>w1</code> time points, i.e., the system behaves regularly, then in the subsequent <code>w2</code> time points, $s_{1,1}$ is decremented by <code>x</code>, which impacts directly on the evolution of $Z_1$ and, through interactions, on $Z_2$ and $Z_3$.
 
 
 ## Simulation
