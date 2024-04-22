@@ -87,11 +87,11 @@ _int size = 100;_
 _EvolutionSequence sequence = new EvolutionSequence(rand, rg -> system, size);_
 
 Variable _size_ gives the number of runs that are used to obtain the evolution sequence.
-More in detail, _sequence_ is a sequence of [sample sets](https://github.com/stark-tool/Bio-STARK/wiki/Class-Sample-Set) of system [configurations](https://github.com/stark-tool/Bio-STARK/wiki/Class-Timed-System), where each sample set has cardinality _size_
+More in detail, _sequence_ is a sequence of [sample sets](https://github.com/stark-tool/Bio-STARK/wiki/Class-SampleSet) of system [configurations](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem), where each sample set has cardinality _size_
 The first sample set consists in _size_ copies of _system_, the others will be created on demand.
             
            
-           
+#Simulation
 
 
 
