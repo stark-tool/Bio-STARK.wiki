@@ -65,14 +65,14 @@ $(j,i)=(1,2),(2,3),(3,1)$.
 
 A system modelling a network with 3 genes is an instance of [TimedSystem](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem), created as follows:
 
-_Controller controller = new NilController( );_
+Controller controller = new NilController( );
 
-_DataState state = getInitialState(1.0,0.0,0.0,0.0);_
+DataState state = getInitialState(1.0,0.0,0.0,0.0);
 
-_RandomGenerator rand = new DefaultRandomGenerator();_
+RandomGenerator rand = new DefaultRandomGenerator();
 
-_TimedSystem system = new TimedSystem(controller, (rg, ds) -> ds.apply(selectAndApplyReaction(rg, ds)), 
-                                      state, ds -> selectReactionTime(rand,ds));_
+TimedSystem system = new TimedSystem(controller, (rg, ds) -> ds.apply(selectAndApplyReaction(rg, ds)), state, ds -> selectReactionTime(rand,ds));
+
 
 Essentially, _system_ an instance of [TimedSystem](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem) such that:
 * the controller does nothing, therefore it is an instance of [NilController](https://github.com/stark-tool/Bio-STARK/wiki/Class-NilController);
