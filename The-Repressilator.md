@@ -60,7 +60,10 @@ $(j,i)=(1,2),(2,3),(3,1)$.
     
 
    
-    
+   
+## Modelling the network
+
+A system modelling a network with 3 genes is an instance of [TimedSystem](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem). 
 
 
 
