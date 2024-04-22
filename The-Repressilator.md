@@ -112,14 +112,32 @@ The perturbation is cyclic: for _replica_ times, it has no effect for the first 
 
 ## Simulation
 
-By exploiting method _sample_ of [SystemState](https://github.com/stark-tool/Bio-STARK/wiki/Class-System-State), 
+The method _sample_ of [SystemState](https://github.com/stark-tool/Bio-STARK/wiki/Class-System-State) implements the simulator.
+The following code allows us to simulate a nominal and a perturbed evolution sequence.
+Both sequences consists in a sequence of 1000 sampled sets of cardinality 100 of configurations, with the first sample set containing 100 copies of _system_.
+For readability, in the figures we represent each distribution
+with the average value assumed in it by Z1, Z2, Z3. While in Bio-STARK the parameters
+x, a, b can be randomised at each cycle, we fixed them to have reproducible results
 
             int N = 1000;
             double x = -3.0; 
             int w1=50; 
             int w2=50;
-
             int replica= 5;
+
+ArrayList<DataStateExpression> F = new ArrayList<>();
+            F.add(ds->ds.get(G1));
+            F.add(ds->ds.get(AG1));
+            F.add(ds->ds.get(X1));
+            F.add(ds->ds.get(Z1));
+            F.add(ds->ds.get(G2));
+            F.add(ds->ds.get(AG2));
+            F.add(ds->ds.get(X2));
+            F.add(ds->ds.get(Z2));
+            F.add(ds->ds.get(G3));
+            F.add(ds->ds.get(AG3));
+            F.add(ds->ds.get(X3));
+            F.add(ds->ds.get(Z3));
 
 
             double[][] plot_z1 = new double[N][1];
