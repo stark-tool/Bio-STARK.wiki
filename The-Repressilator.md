@@ -91,7 +91,7 @@ The first sample set consists in <code>size</code> copies of <code>system</code>
            
 ## Perturbing the system
 
-We consider the static method _itZ1TranslRate_ returning a [perturbation](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Perturbation):
+We consider the static method <code>itZ1TranslRate</code> returning a [perturbation](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Perturbation):
  
      public static Perturbation itZ1TranslRate(double x, int w1, int w2, int replica){
 
