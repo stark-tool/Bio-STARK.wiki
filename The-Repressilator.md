@@ -196,8 +196,7 @@ By using the BIO-STARK module for the evaluation of distances we can compare the
 
 We define the [perturbed evolution sequence](https://github.com/stark-tool/Bio-STARK/wiki/Class-PerturbedEvolutionSequence) <code>sequence_p</code>, obtained from <code>sequence</code> by applying the perturbation defined above.
 
-Then, we define three atomic distances between evolution sequences, named <code>distanceZi</code> for I=1,2,3, which,  Then, these distances are evaluated, time-point by time-point, over evolution sequence <code>sequence</code> and its perturbed version <code>sequence_p</code>.
-Finally, the time-point to time-point values of the distances are stored in .csv files.
+Then, we define three atomic distances between evolution sequences, named <code>distanceZi</code> for i=1,2,3.
 Technically, <code>distanceZi</code> is an atomic distance in the sense that it is an instance of
             class [AtomicDistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Class-AtomicDistanceExpression), which consists in a data state expression,
             which maps a data state to a number, or rank, and a binary operator. In this case,
@@ -206,6 +205,10 @@ Technically, <code>distanceZi</code> is an atomic distance in the sense that it 
             intuitively, is the difference with respect to the level of Zi between the two configurations.
             This distance will be lifted to two sample sets of configurations, those obtained from <code>sequence</code> and
             <code>sequence_p</code> at the same step.
+
+ where <code>distanceZi</code> returnsThen, these distances are evaluated, time-point by time-point, over evolution sequence <code>sequence</code> and its perturbed version <code>sequence_p</code>.
+Finally, the time-point to time-point values of the distances are stored in .csv files.
+
             
 
             int scale=5;
