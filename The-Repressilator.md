@@ -67,9 +67,11 @@ A system modelling a network with 3 genes is an instance of [TimedSystem](https:
 
 $\mathsf{Controller controller = new NilController();}$
 
-DataState state = getInitialState(1.0,0.0,0.0,0.0);
-RandomGenerator rand = new DefaultRandomGenerator();
-TimedSystem system = new TimedSystem(controller, (rg, ds) -> ds.apply(selectAndApplyReaction(rg, ds)), state, ds -> selectReactionTime(rand,ds));
+$\mathsf{DataState state = getInitialState(1.0,0.0,0.0,0.0);$
+
+$\mathsf{RandomGenerator rand = new DefaultRandomGenerator();$
+
+$\mathsf{TimedSystem system = new TimedSystem(controller, (rg, ds) -> ds.apply(selectAndApplyReaction(rg, ds)), state, ds -> selectReactionTime(rand,ds));$
 
 
 
