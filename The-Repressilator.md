@@ -95,14 +95,17 @@ The first sample set consists in _size_ copies of _system_, the others will be c
 
 We consider the static method _itZ1TranslRate_ returning a [perturbation](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Perturbation):
  
-public static Perturbation itZ1TranslRate(double x, int w1, int w2, int replica){
+_public static Perturbation itZ1TranslRate(double x, int w1, int w2, int replica){_
 
-   return new IterativePerturbation(replica, new SequentialPerturbation(
-    new AtomicPerturbation(w1,(rg,ds) -> ds.apply(upd_s11(rg,ds,x))), 
-    new AtomicPerturbation(w2,(rg,ds) -> ds.apply(upd_s11(rg,ds,-x))) )
-   ); 
+_return new IterativePerturbation(replica, new SequentialPerturbation(_
+    
+_new AtomicPerturbation(w1,(rg,ds) -> ds.apply(upd_s11(rg,ds,x))), _
+    
+_new AtomicPerturbation(w2,(rg,ds) -> ds.apply(upd_s11(rg,ds,-x))) )_
+   
+_); _
 
-}
+_}_
 
 
 
