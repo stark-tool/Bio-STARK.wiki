@@ -77,8 +77,7 @@ Essentially, <code>system</code> an instance of [TimedSystem](https://github.com
 * the controller does nothing, therefore it is an instance of [NilController](https://github.com/stark-tool/Bio-STARK/wiki/Class-NilController);
 * the initial state is the [data state](https://github.com/stark-tool/Bio-STARK/wiki/Data-States) returned by static method <code>getInitialState</code>. In this data state there are the 4 variables representing time and the variables representing active or inactive promoter, number of mRNA molecules and proteins, constant rates for all reactions;
 * the environment is the [function over data states](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Data-State-Function) returned by static method <code>selectAndApplyReaction</code>. The function selects the next reaction according to Gillespie algorithm and modifies the state accordingly, namely by adding products, removing reactants and adjusting the rate constant of promoters' activation according to the new value of proteins (which may be reactants or products of reactions);
-* the function selecting the next reaction time is the [expression over data states](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Data-State-Expression) returned by static method <code>selectReactionTime</code>. This expression selects the reaction time according to Gillespie algorithm;
-* the initial state is the [data state](https://github.com/stark-tool/Bio-STARK/wiki/Data-States) returned by static method <code>getInitialState</code>.
+* the function selecting the next reaction time is the [expression over data states](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Data-State-Expression) returned by static method <code>selectReactionTime</code>. This expression selects the reaction time according to Gillespie algorithm.
 
 Then we create an [evolution sequence](https://github.com/stark-tool/Bio-STARK/wiki/Class-EvolutionSequence):
 
