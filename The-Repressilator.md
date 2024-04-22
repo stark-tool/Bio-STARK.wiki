@@ -112,7 +112,7 @@ The perturbation is cyclic: for <code>replica</code> times, it has no effect for
 
 The method _sample_ of [SystemState](https://github.com/stark-tool/Bio-STARK/wiki/Interface-SystemState) implements the simulator.
 We use it to simulate a nominal and a perturbed evolution sequence.
-Both sequences consists in a sequence of 1000 [sampled sets](https://github.com/stark-tool/Bio-STARK/wiki/Class-SampleSet) of cardinality 100 of [configurations](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem), with the first sample set containing 100 copies of <code>system</code>.
+Both sequences consists in a sequence of <code>N</code> [sampled sets](https://github.com/stark-tool/Bio-STARK/wiki/Class-SampleSet) of cardinality <code>size>/code> of [configurations](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem), with the first sample set containing <code>size>/code> copies of <code>system</code>.
 The average valued obtained in each sample set for $Z_1$, $Z_2$, $Z_3$, $X_1$, $X_2$, $X_3$ are stored in .csv files. 
 
             int N = 1000;
