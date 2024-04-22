@@ -75,8 +75,8 @@ _TimedSystem system = new TimedSystem(controller, (rg, ds) -> ds.apply(selectAnd
                                       state, ds -> selectReactionTime(rand,ds));_
 
 Essentially, we create an instance of [TimedSystem](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem) such that:
-the controller does nothing, therefore it is an instance of [NilController](https://github.com/stark-tool/Bio-STARK/wiki/Class-NilController)
-the environment 
+* the controller does nothing, therefore it is an instance of [NilController](https://github.com/stark-tool/Bio-STARK/wiki/Class-NilController)
+* the environment is a [function over data states](https://github.com/stark-tool/Bio-STARK/wiki/Class-Data-State-Function) that is returned by static method _selectAndApplyReaction_, which, essentially, selects the next reaction according to Gillespie Algorithm and modifies the state accordingly, namely by adding products, removing reactants and adjusting the rate constant of promoters' activation according to the new value of proteins.
 
 
 
