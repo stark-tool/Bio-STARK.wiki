@@ -252,7 +252,7 @@ In order to check whether the perturbed systems re-aligns with the nominal one, 
 The distance corresponds to the maximal distance, in all points in the interval [800,900], with respect to the level of all proteins.
 
 Firstly, we combine the distances <code>distanceZi</code>, with i=1,2,3, to obtain their maximal one.
-This is the distance <code>dMax</code>, which is an instance of [MaxDistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Class-MaximalDistanceExpression).
+This is the distance <code>dMax</code>, which is an instance of [MaxDistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Class-MaxDistanceExpression).
 Then, we define the distance <code>dMax</code> as the maximal value returned by <code>dMax</code> in interval [800,900].
 <code>dMax</code> is an instance of [MaxIntervalDistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Class-MaximalIntervalDistanceExpression).
 
