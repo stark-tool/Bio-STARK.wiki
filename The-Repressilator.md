@@ -65,13 +65,13 @@ $(j,i)=(1,2),(2,3),(3,1)$.
 
 A system modelling a network with 3 genes is an instance of [TimedSystem](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem), created as follows:
 
-\mathsf{Controller controller = new NilController();}
+$\mathsf{Controller controller = new NilController();}$
 
-\mathsf{DataState state = getInitialState(1.0,0.0,0.0,0.0);
+$\mathsf{DataState state = getInitialState(1.0,0.0,0.0,0.0);$
 
-\mathsf{RandomGenerator rand = new DefaultRandomGenerator();
+$\mathsf{RandomGenerator rand = new DefaultRandomGenerator();$
 
-\mathsf{TimedSystem system = new TimedSystem(controller, (rg, ds) -> ds.apply(selectAndApplyReaction(rg, ds)), state, ds -> selectReactionTime(rand,ds));
+$\mathsf{TimedSystem system = new TimedSystem(controller, (rg, ds) -> ds.apply(selectAndApplyReaction(rg, ds)), state, ds -> selectReactionTime(rand,ds));$
 
 
 
