@@ -82,7 +82,6 @@ Essentially, <code>system</code> an instance of [TimedSystem](https://github.com
 Then we create an [evolution sequence](https://github.com/stark-tool/Bio-STARK/wiki/Class-EvolutionSequence):
 
             int size = 100;
-
             EvolutionSequence sequence = new EvolutionSequence(rand, rg -> system, size);
 
 Variable <code>size</code> gives the number of runs that are used to obtain the evolution sequence.
