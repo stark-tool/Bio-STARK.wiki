@@ -113,15 +113,71 @@ The perturbation is cyclic: for _replica_ times, it has no effect for the first 
 
 ## Simulation
 
-$int N = 1000$;    
+_int N = 1000;_
 
-$double x = -3.0;$ 
+_double x = -3.0; _
             
-$int w1=50;$
+_int w1=50;_
       
-$int w2=50;$
+_int w2=50;_
 
-$int replica= 5;$
+_int replica= 5;_
+
+
+double[][] plot_z1 = new double[N][1];
+            double[][] plot_z2 = new double[N][1];
+            double[][] plot_z3 = new double[N][1];
+
+            double[][] plot_x1 = new double[N][1];
+            double[][] plot_x2 = new double[N][1];
+            double[][] plot_x3 = new double[N][1];
+
+            double[][] data = SystemState.sample(rand, F, system, N, size);
+            for (int i = 0; i<N; i++){
+                plot_z1[i][0] = data[i][3];
+                plot_z2[i][0] = data[i][7];
+                plot_z3[i][0] = data[i][11];
+
+                plot_x1[i][0] = data[i][2];
+                plot_x2[i][0] = data[i][6];
+                plot_x3[i][0] = data[i][10];
+            }
+            Util.writeToCSV("./new_plotZ1.csv",plot_z1);
+            Util.writeToCSV("./new_plotZ2.csv",plot_z2);
+            Util.writeToCSV("./new_plotZ3.csv",plot_z3);
+
+            Util.writeToCSV("./new_plotX1.csv",plot_x1);
+            Util.writeToCSV("./new_plotX2.csv",plot_x2);
+            Util.writeToCSV("./new_plotX3.csv",plot_x3);
+
+            double[][] plot_pz1 = new double[N][1];
+            double[][] plot_pz2 = new double[N][1];
+            double[][] plot_pz3 = new double[N][1];
+
+            double[][] plot_px1 = new double[N][1];
+            double[][] plot_px2 = new double[N][1];
+            double[][] plot_px3 = new double[N][1];
+
+            double[][] pdata = SystemState.sample(rand, F, itZ1TranslRate(x,w1,w2,replica), system, N, size);
+            for (int i = 0; i<N; i++){
+                plot_pz1[i][0] = pdata[i][3];
+                plot_pz2[i][0] = pdata[i][7];
+                plot_pz3[i][0] = pdata[i][11];
+
+                plot_px1[i][0] = pdata[i][2];
+                plot_px2[i][0] = pdata[i][6];
+                plot_px3[i][0] = pdata[i][10];
+            }
+            Util.writeToCSV("./new_pplotZ1.csv",plot_pz1);
+            Util.writeToCSV("./new_pplotZ2.csv",plot_pz2);
+            Util.writeToCSV("./new_pplotZ3.csv",plot_pz3);
+
+            Util.writeToCSV("./new_pplotX1.csv",plot_px1);
+            Util.writeToCSV("./new_pplotX2.csv",plot_px2);
+            Util.writeToCSV("./new_pplotX3.csv",plot_px3);
+
+
+
 
 
 ## The properties we want to analyse
