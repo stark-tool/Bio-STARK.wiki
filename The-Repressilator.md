@@ -204,7 +204,7 @@ Technically, <code>distanceZi</code> is an instance of
             given two configurations, the data state expression allows us to get the normalised value of protein Zi,
             which is a value in [0,1], from both configurations, and the binary operator gives us their difference, which,
             intuitively, is the difference with respect to the level of Zi between the two configurations.
-The method <code>compute</code> of [AtomicDistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Class-AtomicDistanceExpression) lift this difference to two sample sets of configurations.
+The method <code>compute</code> of [AtomicDistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Class-AtomicDistanceExpression) lifts this difference to two sample sets of configurations.
 Therefore, the distances are evaluated, time-point by time-point, over evolution sequence <code>sequence</code> and its perturbed version <code>sequence_p</code>, and the results are stored in .csv files.
 
             
