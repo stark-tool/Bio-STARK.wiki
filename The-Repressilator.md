@@ -241,3 +241,78 @@ Technically, <code>distanceZi</code> is an atomic distance in the sense that it 
 
 
 ## The properties we want to analyse
+
+
+
+            We conclude EXPERIMENT #2 by using the model checker.
+            First we define the distances <code>distanceZi</code>, as instances of <code>MaxIntervalDistanceExpression</code>.
+            Each <code>distanceZi</code> evaluates <code>atomicZi</code> in all time-points and returns the max value.
+            Then we define the distance expression <code>distanceMaxZ1Z2Z3</code>, which returns the maximal value
+            among those returned by three distances defined above.
+            Then, we define a robustness formula, in particular an atomic formula, namely an instance of
+            <code>AtomicRobustnessFormula</code>.
+            This formula will be evaluated on the evolution sequence <code>sequence</code> and expresses that the
+            distance, expressed by expression distance <code>distanceMaxZ1Z2Z3</code> between that evolution
+            sequence and the evolution sequence obtained from it by applying the perturbation returned by method
+            <code>itZ1TranslRate(x)</code>, is below a given threshold.
+
+             
+
+
+            DistanceExpression distanceZ1 = new MaxIntervalDistanceExpression(
+                    atomicZ1,
+                    leftBound,
+                    rightBound
+            );
+
+            DistanceExpression distanceZ2 = new MaxIntervalDistanceExpression(
+                    atomicZ2,
+                    leftBound,
+                    rightBound
+            );
+
+            DistanceExpression distanceZ3 = new MaxIntervalDistanceExpression(
+                    atomicZ3,
+                    leftBound,
+                    rightBound
+            );
+
+
+            DistanceExpression dMax = new MaxDistanceExpression(
+                    distanceZ1,
+                    new MaxDistanceExpression(distanceZ2, distanceZ3)
+            );
+
+            DistanceExpression intdMax = new MaxIntervalDistanceExpression(
+                    dMax,
+                    800,
+                    900
+            );
+
+
+
+            double THRESHOLD = 0.04;
+
+            //RobustnessFormula robF = new AtomicRobustnessFormula(itZ1TranslRate(x,w1,w2,replica),
+            //        intdMax,
+            //        RelationOperator.LESS_OR_EQUAL_THAN,
+            //        THRESHOLD);
+
+
+            RobustnessFormula robustF;
+            for(double thresholdV = 0.08; thresholdV<0.21 ; thresholdV = thresholdV + 0.01){
+                robustF = new AtomicRobustnessFormula(itZ1TranslRate(x,w1,w2,replica),
+                        intdMax,
+                        RelationOperator.LESS_OR_EQUAL_THAN,
+                        thresholdV);
+                TruthValues value1 = new ThreeValuedSemanticsVisitor(rand,50,1.96).eval(robustF).eval(1, 0, sequence);
+                System.out.println(" ");
+                System.out.println("\n robustF evaluation at " + thresholdV + ": " + value1);
+            }
+
+            //TruthValues value1 = new ThreeValuedSemanticsVisitor(rand,50,1.96).eval(robF).eval(5, 0, sequence);
+            //System.out.println(" ");
+            //System.out.println("\n robF evaluation at 0: " + value1);
+
+
+
