@@ -24,7 +24,7 @@ For $i=1, 2, 3$ we have the following variables that will allow us to model the 
 * $d_{0,i}$ : rate constant of mRNA degradation
 * $d_{1,i}$ : rate constant of protein degradation
 
-Then we have the following reactions:
+Then we have the following chemical reactions:
 
 * activation of the promoter, modelled by reaction $G_i$ -- $kon_{i}$ --> $AG_i$
 * deactivation of the promoter, modelled by reaction $AG_i$ -- $koff_{i}$ --> $G_i$ 
@@ -37,7 +37,20 @@ Clearly, $X_i$ and $Z_i$ are not conserved quantities, whereas $G_i$ and $AG_i$ 
     
 The value of $Z_1$, $Z_2$, $Z_3$ will impact on $kon_{1}$, $kon_{2}$, $kon_{3}$, thus realising gene interaction.
     
-It holds that $koff_{i}$ >> $kon_{i}$ and $koff_{i}$ >> $d_{0,i}$, so that mRNA is transcribed in "burst".
+It holds that $s_{0,i}$ >> $d_{0,i}$ and $koff_{i}$ >> $kon_{i}$, so that mRNA is transcribed in "burst".
+
+As in [Herbach](https://www.springerprofessional.de/en/harissa-stochastic-simulation-and-inference-of-gene-regulatory-n/26022658),
+we consider the following values:
+$koff_{i} = 5$, 
+$s_{0,i}=250$,
+$s_{1,i}=7$,
+$d_{0,i}=1$,
+$d_{1,i}=1$,then 
+$kon_{i} =
+\frac{k_{0,i} + k_{1,i} \exp{(\beta_i + \sum_{j=1}^{3} \theta_{j,i}\Z{j}})}
+{1 + k_{1,i} \exp{(\beta_i + \sum_{i=1}^{3} \theta_{j,i} \Z{j}})}$ with
+$\theta_{j,i} = -10$ for 
+$(j,i)=(1,2),(2,3),(3,1)$.
 
     
 
