@@ -241,9 +241,9 @@ Therefore, the distances are evaluated, time-point by time-point, over evolution
 
 
 
-## The properties we want to analyse
+## Model checking
 We employ the model checker of BIO-STARK in order to verify a robustness property of the repressilator.
-In particular, we want to check to which extend the system is robust in protein level with respect to protein translation deregulation.
+In particular, we want to check to which extend the system satisfy a property expressing that the system is robust in protein level with respect to protein translation deregulation.
 
 Protein translation deregulation is modelled through the perturbation given by <code>itZ1TranslRate</code>, with parameters 
 <code>replica</code>=5, <code>w1</code>=50, <code>w2</code>=50, which implies that the perturbations terminates its effects after 500 time points.
@@ -251,9 +251,13 @@ Protein translation deregulation is modelled through the perturbation given by <
 In order to check whether the perturbed systems re-aligns with the nominal one, we measure a distance between them in the interval [800,900], and we check whether this distance is below a given threshold.
 The distance corresponds to the maximal distance, in all points in the interval [800,900], with respect to the level of all proteins.
 
-Technically, first we define the distances <code>distanceZi</code>, for i=1,2,3, as instances of [MaxIntervalDistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Class-MaxIntervalDistanceExpression).
-Each <code>distanceZi</code> evaluates <code>atomicZi</code> in all time-points and returns the max value.
-Then we define the distance expression <code>distanceMaxZ1Z2Z3</code>, which returns the maximal value among those returned by three distances defined above.
+Firstly, we combine the distances <code>distanceZi</code>, with i=1,2,3, to obtain their maximal one.
+This is the distance <code>dMax</code>, which is an instance of [MaxDistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Class-MaximalDistanceExpression).
+Then, we define the distance <code>dMax</code> as the maximal value returned by <code>dMax</code> in interval [800,900].
+<code>dMax</code> is an instance of [MaxIntervalDistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Class-MaximalIntervalDistanceExpression).
+
+
+
 Then, we define a robustness formula, in particular an atomic formula, namely an instance of <code>AtomicRobustnessFormula</code>.
 This formula will be evaluated on the evolution sequence <code>sequence</code> and expresses that the distance, expressed by expression distance <code>distanceMaxZ1Z2Z3</code> between that evolution sequence and the evolution sequence obtained from it by applying the perturbation returned by method <code>itZ1TranslRate(x)</code>, is below a given threshold.
            
