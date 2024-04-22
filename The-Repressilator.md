@@ -197,7 +197,7 @@ By using the BIO-STARK module for the evaluation of distances we can compare the
 We define the [perturbed evolution sequence](https://github.com/stark-tool/Bio-STARK/wiki/Class-PerturbedEvolutionSequence) <code>sequence_p</code>, obtained from <code>sequence</code> by applying the perturbation defined above.
 
 Then, we define three atomic distances between evolution sequences, named <code>atomicZi</code>, for i=1,2,3.
-Intuitively, <code>atomicZi</code> compares two sample sets of configurations with respect to the level of Zi.
+Intuitively, <code>atomicZi</code> compares two configurations with respect to the level of Zi.
 Technically, <code>distanceZi</code> is an instance of
             class [AtomicDistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Class-AtomicDistanceExpression), which consists in a [data state expression](https://github.com/stark-tool/Bio-STARK/wiki/Interface-DataStateExpression),
             which maps a data state to a number, or rank, and a binary operator. In this case,
