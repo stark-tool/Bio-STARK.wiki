@@ -65,18 +65,13 @@ $(j,i)=(1,2),(2,3),(3,1)$.
 
 A system modelling a network with 3 genes is an instance of [TimedSystem](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem), created as follows:
 
-RandomGenerator rand = new DefaultRandomGenerator();
+            RandomGenerator rand = new DefaultRandomGenerator();
 
             TimedSystem system = new TimedSystem(controller, (rg, ds) -> ds.apply(selectAndApplyReaction(rg, ds)), state, ds->selectReactionTime(rand,ds));
 
+            RandomGenerator rand = new DefaultRandomGenerator();
 
-Controller controller = new NilController( );
-
-DataState state = getInitialState(1.0,0.0,0.0,0.0);
-
-RandomGenerator rand = new DefaultRandomGenerator();
-
-TimedSystem system = new TimedSystem(controller, (rg, ds) -> ds.apply(selectAndApplyReaction(rg, ds)), state, ds -> selectReactionTime(rand,ds));
+            TimedSystem system = new TimedSystem(controller, (rg, ds) -> ds.apply(selectAndApplyReaction(rg, ds)), state, ds -> selectReactionTime(rand,ds));
 
 
 Essentially, _system_ an instance of [TimedSystem](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem) such that:
@@ -87,9 +82,9 @@ Essentially, _system_ an instance of [TimedSystem](https://github.com/stark-tool
 
 Then we create an [evolution sequence](https://github.com/stark-tool/Bio-STARK/wiki/Class-EvolutionSequence):
 
-_int size = 100;_
+            int size = 100;
 
-_EvolutionSequence sequence = new EvolutionSequence(rand, rg -> system, size);_
+            EvolutionSequence sequence = new EvolutionSequence(rand, rg -> system, size);
 
 Variable _size_ gives the number of runs that are used to obtain the evolution sequence.
 More in detail, _sequence_ is a sequence of [sample sets](https://github.com/stark-tool/Bio-STARK/wiki/Class-SampleSet) of system [configurations](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem), where each sample set has cardinality _size_
