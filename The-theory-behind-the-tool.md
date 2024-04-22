@@ -25,7 +25,7 @@ CPSs, and are used in BIO-STARK to model entities that aim to control the system
 In STARK the data space contains the values assumed by the _parameters_ and _variables_ necessary to represent the considered system.
 In BIO-STARK the data space contains also the variables that allows for managing time.
 
-We call **system configuration** the triple consisting of the set of internal states of the agents, the set of functions constituting the environment, and the current state of the data space, called **data state** and represented by a mapping **d** from variables to values.
+We call **system configuration** the tuple consisting of the set of internal states of the agents, the set of functions constituting the environment, the current state of the data space, called **data state** and represented by a mapping **d** from variables to values, and an expression evaluated on the data state that gives the time of the next computation step.
 
 BIO-STARK bases on time-points approach, giving rise to continuous evolution of the system and allowing for a time-point-by-time-point observation of the system: at each time point, the agents induce some instantaneous changes on the data state, then the environment induces a sequence of changes on the data state, where each change consumes a quantity of time. When the next time point is reached, the agents works again. Those modifications on data state are also subject to the presence of uncertainties, meaning that it is not always possible to determine exactly the values assumed by data at the next time point. Hence, the changes induced between two time points are modelled as a probability measure on the attainable data states. 
 
