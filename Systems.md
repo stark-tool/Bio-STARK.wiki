@@ -2,7 +2,7 @@ The classes and interfaces modelling systems and their evolutions are the follow
 
 * Interface [SystemState](https://github.com/stark-tool/Bio-STARK/wiki/Interface-SystemState) specifies [system configurations](https://github.com/stark-tool/Bio-STARK/wiki/the-theory-behind-the-tool#evolution-sequences).
 
-* Class [ControlledSystem](https://github.com/stark-tool/Bio-STARK/wiki/Class-ControlledSystem) models system configurations consisting of a _data state_ (i.e., a [DataState](https://github.com/stark-tool/Bio-STARK/wiki/Class-DataState)), a _controller_ (i.e., a [Controller](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Controller)), and an _environment_ (i.e., a [DataStateFunction](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Data-State-Function)).
+* Class [TimedSystem](https://github.com/stark-tool/Bio-STARK/wiki/Class-ControlledSystem) models system configurations consisting of a _data state_ (i.e., a [DataState](https://github.com/stark-tool/Bio-STARK/wiki/Class-DataState)), a _controller_ (i.e., a [Controller](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Controller)), and an _environment_ (i.e., a [DataStateFunction](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Data-State-Function)).
 
 * Class [PerturbedSystem](https://github.com/stark-tool/Bio-STARK/wiki/Class-PerturbedSystem) models system configurations (i.e., [SystemState](https://github.com/stark-tool/Bio-STARK/wiki/Interface-SystemState)) affected by a perturbation (i.e., a [Perturbation](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Perturbation)).
 
