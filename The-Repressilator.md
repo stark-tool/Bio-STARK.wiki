@@ -99,7 +99,7 @@ _public static Perturbation itZ1TranslRate(double x, int w1, int w2, int replica
 
   _return new IterativePerturbation(replica, new SequentialPerturbation_(
     
-    _new AtomicPerturbation(w1,(rg,ds) -> ds.apply(upd_s11(rg,ds,x)))_, 
+    _new AtomicPerturbation(w1,(rg,ds) -> ds.apply(upd_s11(rg,ds,x)))_ , 
     
     _new AtomicPerturbation(w2,(rg,ds) -> ds.apply(upd_s11(rg,ds,-x))))_
    
@@ -107,6 +107,8 @@ _public static Perturbation itZ1TranslRate(double x, int w1, int w2, int replica
 
 _}_
 
-
+The method returns a perturbation that affects the translation rate $s_{1,1}$ of gene 1. 
+The perturbation is cyclic: for _replica_ times, it has no effect for the first $a$ time points, i.e., the system behaves regularly, then
+in the subsequent $b$ time points, $s_{1,1}$ is decremented by $x$, which impacts directly on the evolution of $Z_1$ and, through interactions, on $Z_2$ and $Z_3$.
 
 ## The properties we want to analyse
