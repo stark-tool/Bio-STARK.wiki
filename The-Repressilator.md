@@ -190,9 +190,9 @@ The average valued obtained in each sample set for $Z_1$, $Z_2$, $Z_3$, $X_1$, $
 
 
 
-## Distances
+## Distance evaluation
 
-By using BIO-STARK module for the evaluation of distances we can compare the behaviour of the nominal and the perturbed system with respect to the protein level.
+By using the BIO-STARK module for the evaluation of distances we can compare the behaviour of the nominal and the perturbed system, for instance with respect to the protein level.
 
 We define the [perturbed evolution sequence](https://github.com/stark-tool/Bio-STARK/wiki/Class-PerturbedEvolutionSequence) <code>sequence_p</code>, obtained from <code>sequence</code> by applying the perturbation defined above.
 
