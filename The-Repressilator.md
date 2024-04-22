@@ -192,13 +192,13 @@ The average valued obtained in each sample set for $Z_1$, $Z_2$, $Z_3$, $X_1$, $
 
 
 
-## DISTANCES
+## Distances
 
-The following lines of code first defines three atomic distances between evolution sequences, named
-            <code>atomicZi</code> for i=1,2,3. Then, these distances are evaluated, time-point by time-point, over
-            evolution sequence <code>sequence</code> and its perturbed version <code>sequence_p</code> defined above.
-            Finally, the time-point to time-point values of the distances are stored in .csv files.
-            Technically, <code>distanceZi</code> is an atomic distance in the sense that it is an instance of
+By using BIO-STARK module for the evaluation of distances we can compare the behaviour of the nominal and the perturbed system with respect to the protein level.
+
+The following lines of code first defines three atomic distances between evolution sequences, named <code>atomicZi</code> for i=1,2,3. Then, these distances are evaluated, time-point by time-point, over evolution sequence <code>sequence</code> and its perturbed version <code>sequence_p</code> defined above.
+Finally, the time-point to time-point values of the distances are stored in .csv files.
+Technically, <code>distanceZi</code> is an atomic distance in the sense that it is an instance of
             class <code>AtomicDistanceExpression</code>, which consists in a data state expression,
             which maps a data state to a number, or rank, and a binary operator. As already discussed, in this case,
             given two configurations, the data state expression allow us to get the normalised value of protein Zi,
