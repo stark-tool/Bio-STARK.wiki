@@ -10,7 +10,7 @@ Following [Herbach et al.](https://bmcsystbiol.biomedcentral.com/articles/10.118
 * we consider both mRNA molecules, which can be transcribed only during the active period, and proteins,
 * we specify the system by means of chemical reactions.
 
-We model a network with 3 genes.
+As in [Herbach](https://www.springerprofessional.de/en/harissa-stochastic-simulation-and-inference-of-gene-regulatory-n/26022658), we model a network with 3 genes.
 
 For $i=1, 2, 3$ we have the following variables that will allow us to model the status of such a kind of system:
 * $G_i$: models the inactive promoter, $G_i$ is 1 if the promoter is inactive, otherwise $G_i$ is 0
