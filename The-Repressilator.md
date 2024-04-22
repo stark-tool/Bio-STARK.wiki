@@ -192,6 +192,49 @@ The average valued obtained in each sample set for $Z_1$, $Z_2$, $Z_3$, $X_1$, $
 
 
 
+## DISTANCES
+
+The following lines of code first defines three atomic distances between evolution sequences, named
+            <code>atomicZi</code> for i=1,2,3. Then, these distances are evaluated, time-point by time-point, over
+            evolution sequence <code>sequence</code> and its perturbed version <code>sequence_p</code> defined above.
+            Finally, the time-point to time-point values of the distances are stored in .csv files.
+            Technically, <code>distanceZi</code> is an atomic distance in the sense that it is an instance of
+            class <code>AtomicDistanceExpression</code>, which consists in a data state expression,
+            which maps a data state to a number, or rank, and a binary operator. As already discussed, in this case,
+            given two configurations, the data state expression allow us to get the normalised value of protein Zi,
+            which is a value in [0,1], from both configuration, and the binary operator gives us their difference, which,
+            intuitively, is the difference with respect to the level of Zi between the two configurations.
+            This distance will be lifted to two sample sets of configurations, those obtained from <code>sequence</code> and
+            <code>sequence_p</code> at the same step.
+            */
+
+            int leftBound = 0;
+            int rightBound = 1000;
+
+
+            AtomicDistanceExpression atomicZ1 = new AtomicDistanceExpression(ds->ds.get(Z1)/normalisationZ1,(v1, v2) -> Math.abs(v2-v1));
+
+            AtomicDistanceExpression atomicZ2 = new AtomicDistanceExpression(ds->ds.get(Z2)/normalisationZ2,(v1, v2) -> Math.abs(v2-v1));
+
+            AtomicDistanceExpression atomicZ3 = new AtomicDistanceExpression(ds->ds.get(Z3)/normalisationZ3,(v1, v2) -> Math.abs(v2-v1));
+
+            double[][] direct_evaluation_atomic_Z1 = new double[rightBound-leftBound][1];
+            double[][] direct_evaluation_atomic_Z2 = new double[rightBound-leftBound][1];
+            double[][] direct_evaluation_atomic_Z3 = new double[rightBound-leftBound][1];
+
+            /*
+
+            for (int i = 0; i<(rightBound-leftBound); i++){
+                direct_evaluation_atomic_Z1[i][0] = atomicZ1.compute(i+leftBound, sequence, sequence_p);
+                direct_evaluation_atomic_Z2[i][0] = atomicZ2.compute(i+leftBound, sequence, sequence_p);
+                direct_evaluation_atomic_Z3[i][0] = atomicZ3.compute(i+leftBound, sequence, sequence_p);
+            }
+
+            Util.writeToCSV("./atomic_Z1.csv",direct_evaluation_atomic_Z1);
+            Util.writeToCSV("./atomic_Z2.csv",direct_evaluation_atomic_Z2);
+            Util.writeToCSV("./atomic_Z3.csv",direct_evaluation_atomic_Z3);
+
+
 
 
 ## The properties we want to analyse
