@@ -203,10 +203,9 @@ Technically, <code>distanceZi</code> is an atomic distance in the sense that it 
             given two configurations, the data state expression allow us to get the normalised value of protein Zi,
             which is a value in [0,1], from both configuration, and the binary operator gives us their difference, which,
             intuitively, is the difference with respect to the level of Zi between the two configurations.
-            This distance will be lifted to two sample sets of configurations, those obtained from <code>sequence</code> and
+            The methods evaluating the distances will lift the distance to sample sets of configurations, those obtained from <code>sequence</code> and
             <code>sequence_p</code> at the same step.
-
- where <code>distanceZi</code> returnsThen, these distances are evaluated, time-point by time-point, over evolution sequence <code>sequence</code> and its perturbed version <code>sequence_p</code>.
+Then, these distances are evaluated, time-point by time-point, over evolution sequence <code>sequence</code> and its perturbed version <code>sequence_p</code>.
 Finally, the time-point to time-point values of the distances are stored in .csv files.
 
             
