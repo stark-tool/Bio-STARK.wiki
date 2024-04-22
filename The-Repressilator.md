@@ -95,7 +95,9 @@ The first sample set consists in _size_ copies of _system_, the others will be c
 
 We consider the perturbation defined as follows:
  
-_ public static Perturbation itZ1TranslRate(double x, int w1, int w2, int replica){ _
+_public static Perturbation itZ1TranslRate(double x, int w1, int w2, int replica){_
+
+
         _ return new IterativePerturbation(replica,_
                 _ new SequentialPerturbation(_
                         _ new AtomicPerturbation(w1,(rg,ds)->ds.apply(upd_s11(rg,ds,x))), _
