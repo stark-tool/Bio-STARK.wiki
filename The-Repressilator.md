@@ -201,7 +201,7 @@ Intuitively, <code>atomicZi</code> compares two sample sets of configurations wi
 Technically, <code>distanceZi</code> is an instance of
             class [AtomicDistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Class-AtomicDistanceExpression), which consists in a [data state expression](https://github.com/stark-tool/Bio-STARK/wiki/Interface-DataStateExpression),
             which maps a data state to a number, or rank, and a binary operator. In this case,
-            given two configurations, the data state expression allow us to get the normalised value of protein Zi,
+            given two configurations, the data state expression allows us to get the normalised value of protein Zi,
             which is a value in [0,1], from both configurations, and the binary operator gives us their difference, which,
             intuitively, is the difference with respect to the level of Zi between the two configurations.
 The method <code>compute</code> of [AtomicDistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Class-AtomicDistanceExpression) lift this difference to two sample sets of configurations.
