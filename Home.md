@@ -13,7 +13,7 @@ Briefly, BIO-STARK includes:
 
 ## Contents of the BIO-STARK wiki
 
-In this wiki we will explore these three modules in detail, giving to the users all the information they need to use BIOsSTARK for their analysis.
+In this wiki we will explore these three modules in detail, giving to the users all the information they need to use BIO-STARK for their analysis.
 
 1. [Getting started with STARK](https://github.com/stark-tool/Bio-STARK/wiki/Getting-started-with-STARK)
 1. [The theory behind the tool](https://github.com/stark-tool/Bio-STARK/wiki/The-theory-behind-the-tool)
