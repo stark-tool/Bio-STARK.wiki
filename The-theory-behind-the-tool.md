@@ -40,8 +40,8 @@ The behaviour of the system is then entirely expressed by its **evolution sequen
 We define the data space by means of two kind of variables.
 We have four variables allowing for managing time, namely
 * _timeStep_, representing the last time point that was reached; 
-* _timeReal_ representing the total time elapsed since the beginning of the computation; 
-* _timeDelta_ representing the duration of the current computation step; 
+* _timeReal_, representing the total time elapsed since the beginning of the computation; 
+* _timeDelta_, representing the duration of the current computation step; 
 * _granularity_ representing the chosen granularity, i.e., the time interval between observations,
 
 Then we have and a _finite_ set $\mathrm{Var}$ of variables carrying all quantities of the system.
