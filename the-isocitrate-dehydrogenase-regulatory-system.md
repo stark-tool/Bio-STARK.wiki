@@ -150,8 +150,10 @@ public static double selectReactionTime(RandomGenerator rg, DataState state){
 
 Then we create an [evolution sequence](https://github.com/stark-tool/Bio-STARK/wiki/Class-EvolutionSequence):
 
-            int size = 100;
-            EvolutionSequence sequence = new EvolutionSequence(rand, rg -> system, size);
+```
+int size = 100;
+EvolutionSequence sequence = new EvolutionSequence(rand, rg -> system, size);
+```
 
 Variable <code>size</code> gives the number of runs that are used to obtain the evolution sequence.
 More in detail, <code>sequence</code> is a sequence of [sample sets](https://github.com/stark-tool/Bio-STARK/wiki/Class-SampleSet) of system [configurations](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem), where each sample set has cardinality <code>size</code>
@@ -162,43 +164,49 @@ The first sample set consists in <code>size</code> copies of <code>system</code>
 
 ## Perturbations
 We use perturbations to simulate the variations in the initial concentration of species:
-%For instance, 
-%we can simulate the addition to the mixture of a given number of molecules of one or more species at a given (set of) time point(s).
-%Since we want to study the robustness of $\I$ with respect to variations in the initial concentrations of $\E$ and $\Ip$, 
-%In this case study, 
-%We consider the 
-perturbation
-$
-\p_\I(x,y) = \mathtt{EandIp}(x,y)@0
-$,
-where function $\mathtt{EandIp}(x,y)$ is applied at the same time $0$,
-%at which $\p_\I$ is applied (given by $@0$) 
-and it simulates the addition of $x$ molecules of $\E$ and $y$ molecules of $\Ip$ to the mixture.
-%through the following system of equations:
-%\[
-%\mathtt{changeEandIp}(x,y) = 
-%\begin{cases}
-%\ds(\E) = \ds(\E) + x \\
-%\ds(\Ip) = \ds(\Ip) + y.
-%\end{cases}
-%\]
-To measure the variation in the species $\I$, we use the rank function
-$
-\rho_\I(\ds) = \ds(\I)/\max(\I)
-$
-to collect the normalised number of molecules of $\I$, and the distance expression
-$
-\exp_\I = \always{[400,1000]}\sx{\rho^\I}
-$
+We consider the perturbation
+
+```
+public static Perturbation pertEandIp(double x, double y){
+  return new AtomicPerturbation(0, (rg,ds)->ds.apply(changeEandIp(rg,ds,x,y)));
+}
+
+private static List<DataStateUpdate> changeEandIp(RandomGenerator rg, DataState state, double x, double y) {
+  List<DataStateUpdate> updates = new LinkedList<>();
+  updates.add(new DataStateUpdate(E, x));
+  updates.add(new DataStateUpdate(Ip, y));
+  return updates;
+}
+```
+
+Function $changeEandIp(x,y)$ is applied at the time point $0$, and it simulates the addition of $x$ molecules of $E$ and $y$ molecules of $Ip$ to the mixture.
+
+## Distances
+
+We present the evaluation of distances with respect to perturbation `pertEandIp(0.001,100)`. 
+To measure the variation in the species $I$, we need first to compute the normalisation factor for the penalty functions, i.e. the maximum number of molecules of $I$ that can be obtained in the mixture.
+Then, we consider the following distance
+
+```
+DistanceExpression atomic_001_100 = new AtomicDistanceExpression(ds->ds.get(I)/normalisation_001_100,(v1, v2) -> Math.abs(v2-v1));
+DistanceExpression distance_001_100 = new MaxIntervalDistanceExpression(atomic_001_100,400,1000);
+```
+
 to evaluate the maximal difference in the concentration over the interval $[400,1000]$.
+
+## Formulae
+
 Robustness with respect to a specific variation is given by testing at time $0$ the following RobTL formula
-\[
-\varphi_{\I,x,y} = \Delta(\exp_\I, \p_\I(x,y)) \le \zeta
-\]
-where $\zeta \in [0,1]$ is a chosen tolerance.
-%, and $\Delta(\exp_\I, \p_\I(x,y))$ is the evaluation of $\exp_\I$ between the nominal \traccione{} and its perturbation via $\p_\I(x,y)$ applied at $0$.
-%As an example, i
- 
-In Fig.~\ref{fig:iso_distance}, we report the pointwise evaluation, in the interval $[200,1200]$, of the atomic distance $\sx{\rho_\I}$ between the nominal system and the ones obtained by applying, respectively, $\p_\I(0.001,100)$, $\p_\I(0.001,500)$ and $\p_\I(10,1000)$ in the left-hand figure, and $\p_\I(1,500)$, $\p_\I(10,100)$ and $\p_\I(50,300)$ in the right-hand figure.
-The first three perturbations are the same used to study $\alpha$-robustness in~\cite{Nasti20}, where it is argued that the system, at steady state, is $0$-robust.
-Here, we capture the tiny discrepancies between the nominal system and its perturbations, and conclude that, for $\zeta \ge 0.04$, the system is robust. 
+
+```
+RobustnessFormula robF_001_100 = new AtomicRobustnessFormula(pertEandIp(0.001,100),
+                                 distance_001_100,
+                                 RelationOperator.LESS_OR_EQUAL_THAN,
+                                 0.03);
+TruthValues value1 = new ThreeValuedSemanticsVisitor(rand,50,1.96).eval(robF_001_100).eval(5, 0, sequence);
+System.out.println("\n robF_001_100 evaluation at 0: " + value1);
+```
+
+where $0.03$ is a chosen tolerance.
+
+The complete script, can be found [here](https://github.com/stark-tool/Bio-STARK/blob/Tony/examples/Isocitrate/src/main/java/it/unicam/quasylab/jspear/examples/Isocitrate/Main.java)
