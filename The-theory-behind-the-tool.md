@@ -105,7 +105,7 @@ To model the time consumed by a single computation step, we use a _time evolutio
 
 ## Evolution sequences
 
-We call _configuration_ the triple $(P,\mathbf{d},\mathcal{E})$ consisting of the current state of the agents $P$, the current data state $\mathbf{d}$ and the environment $\mathcal{E}$.
+We call _configuration_ the tuple $(P,\mathbf{d},\mathcal{E},\mathcal{te})$ consisting of the current state of the agents $P$, the current data state $\mathbf{d}$, the environment $\mathcal{E}$ and the time evolution $\mathcal{te}$.
 
 As the agents-environment interplay can be observed only in the changes they induce on the data states, we define the *evolution sequence* of a configuration as the sequence of distributions over data states that are reached by it, time-point-by-time-point. 
 
