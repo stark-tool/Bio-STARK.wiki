@@ -38,7 +38,8 @@ The behaviour of the system is then entirely expressed by its **evolution sequen
 ## Modelling the data space
 
 We define the data space by means of two kind of variables.
-We have four variables allowing for managing time, namely
+
+We have four variables allowing for managing time, namely:
 * _timeStep_, representing the last time point that was reached; 
 * _timeReal_, representing the total time elapsed since the beginning of the computation; 
 * _timeDelta_, representing the duration of the current computation step; 
@@ -92,7 +93,7 @@ The behaviour of a process can then be defined by means of a function $\mathsf{p
 
 To model the action of the environment on data we use a mapping $\mathcal{E}$ taking a data state to a distribution over data states.
 
-Due to the interaction with the program, in our model the probability induced by $\mathcal{E}$ at the next time step **depends only** on the current state of the data space.
+Due to the interaction with the program, in our model the probability induced by $\mathcal{E}$ at the next step **depends only** on the current state of the data space.
 It is then natural to assume that the behaviour of the environment is modelled as a discrete time Markov process, and to define function $\mathcal{E}$ we only need the initial distribution on data states.
 
 Since the environment is an ensemble of physical phenomena, it is represented by a system of equations of the form $x' = f(x)$, for $x \in \mathrm{Var}$, and thus with the obvious syntax.
