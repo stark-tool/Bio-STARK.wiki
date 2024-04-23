@@ -189,7 +189,7 @@ Summarising, by means of expressions we can measure the differences between evol
 
 # Perturbations
 
-We use a **perturbation** to represent the effects of unpredictable, unreliable, or even malicious (like cyber-physical attacks) events on the current state of the system.
+We use a **perturbation** to represent the effects of unpredictable, unreliable events on the current state of the system.
 Hence, we model it as a function that maps a data state into a distribution over data states.
 To account for possibly repeated, or different effects in time of a single perturbation, we make their definition also time-dependent.
 Informally, we can think of a perturbation function as a list of mappings in which the $i$-th element describes the effects at time point $i$.
