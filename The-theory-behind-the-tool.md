@@ -312,8 +312,8 @@ If you want to discover more about the theoretical foundations of STARK, the fol
 
 * [A framework to measure the robustness of programs in the unpredictable environment](https://arxiv.org/abs/2111.15319), Valentina Castiglioni, Michele Loreti and Simone Tini. Logical Methods in Computer Science, vol. 19(3), [https://doi.org/10.46298/lmcs-19(3:2)2023](https://doi.org/10.46298/lmcs-19%283:2%292023), 2023.
 
-* [RobTL: A Temporal Logic for the Robustness of Cyber-Physical Systems](https://arxiv.org/abs/2212.11158), Valentina Castiglioni, Michele Loreti, and Simone Tini, submitted to ACM Transactions on Cyber-Physical Systems.
+* [RobTL: A Temporal Logic for the Robustness of Cyber-Physical Systems](https://arxiv.org/abs/2212.11158), Valentina Castiglioni, Michele Loreti, and Simone Tini. 
 
-* [DisTL: A Temporal Logic for the Analysis of the Expected Behaviour of Cyber-Physical Systems](https://drive.google.com/file/d/1SWZoBb9pBcmcOggB1xNbP4DW430i2iXW/view?usp=sharing), Valentina Castiglioni, Michele Loreti and Simone Tini. Proceedings of ICTCS 2023, Lecture Notes in Computer Science, to appear, 2023
+* [DisTL: A Temporal Logic for the Analysis of the Expected Behaviour of Cyber-Physical Systems](https://drive.google.com/file/d/1SWZoBb9pBcmcOggB1xNbP4DW430i2iXW/view?usp=sharing), Valentina Castiglioni, Michele Loreti and Simone Tini. Proceedings of ICTCS 2023, CEUR Workshop Proceedings, vol. 3587, pages 15-30, 2023.
 
 * [How Adaptive and Reliable is your Program?](https://drive.google.com/file/d/1Lt45b-Oz2NjBbDlF55v3jpVUoKMTnMDQ/view?usp=sharing), Valentina Castiglioni, Michele Loreti and Simone Tini, Proceedings of FORTE 2021, Lecture Notes in Computer Science vol. 12719, pages 60-79, [https://doi.org/10.1007/978-3-030-78089-0_4](https://doi.org/10.1007/978-3-030-78089-0_4), 2021
