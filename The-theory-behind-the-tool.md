@@ -9,7 +9,7 @@ BIO-STARK is an evolution of tool [_STARK_](https://github.com/quasylab/jspear),
 
 As in the case of STARK, the core of BIO-STARK is constituted by the [_evolution sequence model_](https://doi.org/10.46298/lmcs-19%283:2%292023) for the representation of systems behaviour, and on the [_Robustness Temporal Logic_](https://arxiv.org/abs/2212.11158) (_RobTL_) for the specification of robustness properties. 
 
-The evolution sequence model in STARK bases on discrete-time approach, which is appropriate for cyber-physical systems but not for most of biological systems. For this reason, BIO-STARK bases on a _time-points_ approach: time is continuous, systems evolve according to continuous time, and we observe and compare them at fixed time points that are chosen parametrically with respect to a given _granularity_. 
+The evolution sequence model in STARK bases on discrete-time approach, which is appropriate for cyber-physical systems but not for most of biological systems. For this reason, BIO-STARK bases on a _time-points_ approach: time is continuous, systems evolve step-by-step consuming some quantity of time for each step, and we observe and compare them at fixed time points that are chosen parametrically with respect to a given _granularity_. 
 
 In the bibliographical references reported at the end of this page, we have argued that, using the evolution sequence model, the study of robustness boils down to being able to measure both, the effect of **perturbations** on the behaviour of a given system, and the capability of a (perturbed) system to fulfill its original tasks.
 To this end, we make use of a **distance over distributions on data states**, measuring their differences with respect to a given target, and then we exploit the operators of RobTL to analyse the evolution of this distance on the evolution sequences, while possibly taking into consideration _different objectives and perturbations in time_.
@@ -27,9 +27,9 @@ In BIO-STARK the data space contains also the variables that allows for managing
 
 We call **system configuration** the tuple consisting of: 1) the set of internal states of the agents, 2) the set of functions constituting the environment, 3) the current state of the data space, called **data state** and represented by a mapping **d** from variables to values, and 4) the expression that evaluates on the data state and gives the time of the next computation step.
 
-BIO-STARK bases on time-points approach, assuming continuous evolution of the system and allowing for observing it time-point-by-time-point. Time points are defined by choosing a suitable granularity, which coincides with the distance between two time points.
+BIO-STARK bases on time-points approach, assuming step-by-step evolution of the system with each step consuming some quantity of time, and allowing for observing it time-point-by-time-point. Time points are defined by choosing a suitable granularity, which coincides with the distance between two time points.
 In each computation step, the agents and the environment induce some changes on the data state providing thus a new data state at the next computation step. Those modifications are also subject to the presence of uncertainties, meaning that it is not always possible to determine exactly the values assumed by data at the next computation step. Hence, we model the changes induced at each computation step as a probability measure on the attainable data states. 
-More precisely, a single computation step starts with the agents that induce some instantaneous changes on the data state, then the environment induces some changes on the data state consuming some quantity of time. 
+More precisely, a single computation step starts with the agents that induce some instantaneous changes on the data state, then the environment induces some changes on the data state consuming some quantity of time. Also the consumed quantity of time is uncertain, therefore it is modelled as a probability measure.
 Observations are done every time the computation step consumes an amount of time that implies the crossing of a time point.
 
 The behaviour of the system is then entirely expressed by its **evolution sequence**, i.e., the sequence of probability measures over the data states obtained at each time point.
@@ -99,7 +99,9 @@ It is then natural to assume that the behaviour of the environment is modelled a
 Since the environment is an ensemble of physical phenomena, it is represented by a system of equations of the form $x' = f(x)$, for $x \in \mathrm{Var}$, and thus with the obvious syntax.
 Hence, for simplicity, we do not explicitly present a syntactic definition of the environment, but we model it directly as a function over data states.  
 
+## Modelling evolution of time
 
+To model the time consumed by a single computation step, we use a _time evolution_ expression, which maps a data state to a distribution over time values. 
 
 ## Evolution sequences
 
