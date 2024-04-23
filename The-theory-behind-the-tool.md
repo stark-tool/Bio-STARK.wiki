@@ -5,11 +5,11 @@ It is then crucial to study the effects of perturbations on a system, and whethe
 We have introduced BIO-STARK with this exact purpose.
 
 
-BIO-STARK is an evolution of tool [_STARK_](https://github.com/quasylab/jspear), which was proposed for the specification, analysis and verification of robustness properties of Cyber-Physical Systems (CPSs).
+BIO-STARK is an extension of the tool [_STARK_](https://github.com/quasylab/jspear), which was proposed for the specification, analysis and verification of robustness properties of Cyber-Physical Systems (CPSs).
 
-As in the case of STARK, the core of BIO-STARK is constituted by the [_evolution sequence model_](https://doi.org/10.46298/lmcs-19%283:2%292023) for the representation of systems behaviour, and on the [_Robustness Temporal Logic_](https://arxiv.org/abs/2212.11158) (_RobTL_) for the specification of robustness properties. 
+As in the case of STARK, the core of BIO-STARK is constituted by the [_evolution sequence model_](https://doi.org/10.46298/lmcs-19%283:2%292023) for the representation of the behaviour of systems, and on [_Robustness Temporal Logic_](https://arxiv.org/abs/2212.11158) (_RobTL_) for the specification of robustness properties. 
 
-The evolution sequence model in STARK bases on discrete-time approach, which is appropriate for cyber-physical systems but not for most of biological systems. For this reason, BIO-STARK bases on a _time-points_ approach: time is continuous, systems evolve step-by-step consuming some quantity of time for each step, and we observe and compare them at fixed time points that are chosen parametrically with respect to a given _granularity_. 
+Differently from STARK, BIO-STARK bases on a _time points_ approach: time is continuous, systems evolve step-by-step consuming some quantity of time for each step, and we observe and compare them at fixed time points that are chosen parametrically with respect to a given _granularity_. 
 
 In the bibliographical references reported at the end of this page, we have argued that, using the evolution sequence model, the study of robustness boils down to being able to measure both, the effect of **perturbations** on the behaviour of a given system, and the capability of a (perturbed) system to fulfill its original tasks.
 To this end, we make use of a **distance over distributions on data states**, measuring their differences with respect to a given target, and then we exploit the operators of RobTL to analyse the evolution of this distance on the evolution sequences, while possibly taking into consideration _different objectives and perturbations in time_.
@@ -22,12 +22,12 @@ To this end, we make use of a **distance over distributions on data states**, me
 As in STARK, the basic idea behind the evolution sequence model is to model the _agents_ and the _environment_ as separate entities, and then model their interaction in terms of the changes that they induce on a shared _data space_ **D**. 
 The environment is used in STARK to model the physical components of CPSs and is used in BIO-STARK to model biochemical reactions, intracellular behaviour, regulatory networks, biomolecular interactions, etc. The agents are used in STARK to model the cyber component of 
 CPSs, and are used in BIO-STARK to model entities that aim to control the system, such as a therapy scheduling.
-In STARK the data space contains the values assumed by the _parameters_ and _variables_ necessary to represent the considered system.
-In BIO-STARK the data space contains also the variables that allows for managing time.
+In STARK, the data space contains the values assumed by the _parameters_ and _variables_ necessary to represent the considered system.
+In BIO-STARK, the data space contains also the variables that allow for managing time.
 
 We call **system configuration** the tuple consisting of: 1) the set of internal states of the agents, 2) the set of functions constituting the environment, 3) the current state of the data space, called **data state** and represented by a mapping **d** from variables to values, and 4) the expression that evaluates on the data state and gives the time of the next computation step.
 
-BIO-STARK bases on time-points approach, assuming step-by-step evolution of the system with each step consuming some quantity of time, and allowing for observing it time-point-by-time-point. Time points are defined by choosing a suitable granularity, which coincides with the distance between two time points.
+BIO-STARK bases on a time points approach, assuming step-by-step evolution of the system with each step consuming some quantity of time, and allowing for observing it time point-by-time point. Time points are defined by choosing a suitable granularity, which coincides with the distance between two time points.
 In each computation step, the agents and the environment induce some changes on the data state providing thus a new data state at the next computation step. Those modifications are also subject to the presence of uncertainties, meaning that it is not always possible to determine exactly the values assumed by data at the next computation step. Hence, we model the changes induced at each computation step as a probability measure on the attainable data states. 
 More precisely, a single computation step starts with the agents that induce some instantaneous changes on the data state, then the environment induces some changes on the data state consuming some quantity of time. Also the consumed quantity of time is uncertain, therefore it is modelled as a probability measure.
 Observations are done every time the computation step consumes an amount of time that implies the crossing of a time point.
