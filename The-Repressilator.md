@@ -101,14 +101,10 @@ We consider the static method <code>itZ1TranslRate</code> returning a [perturbat
     }
  
      public static Perturbation itZ1TranslRate(double x, int w1, int w2, int replica){
-
-           return new IterativePerturbation(replica, new SequentialPerturbation(
-    
-                        new AtomicPerturbation(w1,(rg,ds) -> ds.apply(upd_s11(rg,ds,x))) , 
-    
+           return new IterativePerturbation(replica, new SequentialPerturbation(   
+                        new AtomicPerturbation(w1,(rg,ds) -> ds.apply(upd_s11(rg,ds,x))) ,    
                         new AtomicPerturbation(w2,(rg,ds) -> ds.apply(upd_s11(rg,ds,-x)))
           );
-
      }
 
 The method returns a perturbation that affects the translation rate $s_{1,1}$ of gene 1. 
