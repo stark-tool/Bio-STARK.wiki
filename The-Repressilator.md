@@ -28,7 +28,7 @@ Then we have the following chemical reactions:
 * activation of the promoter, modelled by reaction $G_i$ --- $kon_{i}$ ---> $AG_i$;
 * deactivation of the promoter, modelled by reaction $AG_i$ --- $koff_{i}$ ---> $G_i$; 
 * transcritpion, modelled by reaction $AG_i$ --- $s_{0,i}$ ---> $X_i$ + $AG_i$;
-* translation, modelled by reaction $X_i$ --- $s_{1,i}$ ---> Xi + $Z_i$;
+* translation, modelled by reaction $X_i$ --- $s_{1,i}$ ---> $X_i$ + $Z_i$;
 * mRNA degradation, modelled by reaction $X_i$ --- $d_{0,i}$ ---> $\emptyset$;
 * protein degradation, modelled by reaction $Z_i$ --- $d_{1,i}$ ---> $\emptyset$.
 
