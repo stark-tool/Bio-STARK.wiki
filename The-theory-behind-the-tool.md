@@ -195,7 +195,7 @@ $$
 \end{cases}
 $$ 
 
-Summarising, by means of expressions we can measure the differences between evolution sequences with respect to various tasks (penalty functions) and temporal constraints (temporal operators in the expressions).
+Summarising, by means of expressions we can measure the differences between evolution sequences with respect to various observations (rank functions) or tasks (penalty functions), and temporal constraints (temporal operators in the expressions).
 
 
 
