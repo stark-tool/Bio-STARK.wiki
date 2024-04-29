@@ -86,7 +86,7 @@ Then we create an [evolution sequence](https://github.com/stark-tool/Bio-STARK/w
 
 Variable <code>size</code> gives the number of runs that are used to obtain the evolution sequence.
 More in detail, <code>sequence</code> is a sequence of [sample sets](https://github.com/stark-tool/Bio-STARK/wiki/Class-SampleSet) of system [configurations](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem), where each sample set has cardinality <code>size</code>
-The first sample set consists in <code>size</code> copies of <code>system</code>, the others will be created _on demand_, for instance when we simulate the system
+The first sample set consists in <code>size</code> copies of <code>system</code>, the others will be created _on demand_, for instance when we simulate the system.
             
            
 ## Perturbing the system
