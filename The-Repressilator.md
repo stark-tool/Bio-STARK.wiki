@@ -92,6 +92,13 @@ The first sample set consists in <code>size</code> copies of <code>system</code>
 ## Perturbing the system
 
 We consider the static method <code>itZ1TranslRate</code> returning a [perturbation](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Perturbation):
+
+
+    private static List<DataStateUpdate> upd_s11(RandomGenerator rg, DataState state, double x){
+        List<DataStateUpdate> updates = new LinkedList<>();
+        updates.add(new DataStateUpdate(s11,Math.max(state.get(s11)+x,0)));
+        return updates;
+    }
  
      public static Perturbation itZ1TranslRate(double x, int w1, int w2, int replica){
 
