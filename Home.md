@@ -7,7 +7,7 @@ BIO-STARK is an extension of our tool [STARK](https://github.com/quasylab/jspear
 BIO-STARK is based on the _evolution sequence model_ for the representation of the behaviour of systems, and on the _Robustness Temporal logic_ (_RobTL_)  for the specification of robustness properties of systems.
 
 Briefly, BIO-STARK includes:
-* a module for the simulation of the behaviour of systems and their perturbed versions;
+* a module for the simulation of the behaviour of systems and their _perturbed_ versions;
 * a module for the evaluation of distances between behaviours;
 * a statistical model checker for RobTL formulae.
 
