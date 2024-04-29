@@ -212,8 +212,8 @@ Technically, <code>distanceZi</code> is an instance of
 The method <code>compute</code> of [AtomicDistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Class-AtomicDistanceExpression) lifts this difference to two sample sets of configurations.
 Therefore, the distances are evaluated, time-point by time-point, over evolution sequence <code>sequence</code> and its perturbed version <code>sequence_p</code>, and the results are stored in .csv files.
 
-Notice that, in order to get the normalised value of protein Zi, we exploit the maximal value that Zi can assume.
-If we do not know this value, it can be estimated.
+Notice that, in order to get the normalised value of protein Zi, we use the maximal value that Zi can assume.
+If we do not know this value, we can estimate it, by simulating both the nominal and the perturbed system.
 The code used for such an estimation can be found in the implementation of the example and is not reported here.
 
             
