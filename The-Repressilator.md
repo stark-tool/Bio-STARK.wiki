@@ -198,6 +198,8 @@ The average valued obtained in each sample set for $Z_1$, $Z_2$, $Z_3$, $X_1$, $
 By using the BIO-STARK module for the evaluation of distances we can compare the behaviour of the nominal and the perturbed system, for instance with respect to the protein level.
 
 We define the [perturbed evolution sequence](https://github.com/stark-tool/Bio-STARK/wiki/Class-PerturbedEvolutionSequence) <code>sequence_p</code>, obtained from <code>sequence</code> by applying the perturbation defined above.
+The size of <code>sequence_p</code> is the size of <code>sequence</code> multiplied by <code>scale</code>: we add more samples for guaranteeing statistical relevance of the collected data.
+Therefore, the first sample set of <code>sequence_p</code> contains the perturbed version of <code>scale</code> copies of each configuration in the first sample set of <code>sequence</code>.
 
 Then, we define three atomic distances between evolution sequences, named <code>atomicZi</code>, for i=1,2,3.
 Intuitively, <code>atomicZi</code> compares two configurations with respect to the level of Zi.
