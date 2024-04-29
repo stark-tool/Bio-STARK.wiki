@@ -12,16 +12,16 @@ Following [Herbach et al.](https://bmcsystbiol.biomedcentral.com/articles/10.118
 As in [Herbach](https://www.springerprofessional.de/en/harissa-stochastic-simulation-and-inference-of-gene-regulatory-n/26022658), we model a network with 3 genes.
 
 For $i=1, 2, 3$ we have the following variables that will allow us to model the status of such a kind of system:
-* $G_i$: models the inactive promoter, $G_i$ is 1 if the promoter is inactive, otherwise $G_i$ is 0
-* $AG_i $: models the active promoter, $AG_i$ is 1 if the promoter is active, otherwise $AG_i$ is 0
-* $X_i$: amount of mRNA molecules
-* $Z_i$: amount of proteins
-* $kon_{i}$: rate constant of gene i activation
-* $koff_{i}$ : rate constant of gene i deactivation
-* $s_{0,i}$ : rate constant of transcription
-* $s_{1,i}$ : rate constant of translation
-* $d_{0,i}$ : rate constant of mRNA degradation
-* $d_{1,i}$ : rate constant of protein degradation
+* $G_i$: models the inactive promoter, $G_i$ is 1 if the promoter is inactive, otherwise $G_i$ is 0;
+* $AG_i $: models the active promoter, $AG_i$ is 1 if the promoter is active, otherwise $AG_i$ is 0;
+* $X_i$: amount of mRNA molecules;
+* $Z_i$: amount of proteins;
+* $kon_{i}$: rate constant of gene I activation;
+* $koff_{i}$ : rate constant of gene I deactivation;
+* $s_{0,i}$ : rate constant of transcription;
+* $s_{1,i}$ : rate constant of translation;
+* $d_{0,i}$ : rate constant of mRNA degradation;
+* $d_{1,i}$ : rate constant of protein degradation.
 
 Then we have the following chemical reactions:
 
