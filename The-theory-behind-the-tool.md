@@ -132,7 +132,7 @@ To capture how well a system is fulfilling a particular task, we use a **rank fu
 
 We can then use a rank function $\rho$ to obtain a **distance on data states**, i.e., the following $1$-bounded _metric_:
 
-$$m_{\rho,\tau}(d_1,d_2) = |\rho_{\tau}(d_2) - \rho_{\tau}(d_1)|$$.
+$$m_{\rho,\tau}(d_1,d_2) = |\rho_{\tau}(d_2) - \rho_{\tau}(d_1)|$$
 
 We use the term **penality function** if the rank function expresses 
 how far the values of the parameters of interest (i.e., related to the considered task) in $\mathbf{d}$ are from their desired ones.
