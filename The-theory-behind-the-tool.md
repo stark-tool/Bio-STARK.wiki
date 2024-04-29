@@ -115,19 +115,29 @@ As the agents-environment interplay can be observed only in the changes they ind
 
 # Distances over evolution sequences
 
-In most application contexts, we have that both, the tasks of the system and possible perturbations over its behaviour, can be expressed in a purely data-driven fashion.
-In the case of tasks, at any time point, any difference between the desired value of some parameters of interest and the data actually obtained can be interpreted as a flaw in the behaviour of the system.
-We capture these flaws by means of **penalty functions**.
-These penalties are then used to define a **ground hemidistance on data states**, expressing how much a data state is worse than another with respect to the task identified by the penalty. 
+In most application contexts, we have that the observation of the behaviour of the system can be expressed in a purely data-driven fashion.
+We capture it by **rank functions**, assigning a rank to each data state and, consequently, to each configuration.
+These ranks are then used to define a **ground distance on data states**, expressing how much a data state differs from another with respect to the point of view identified by the rank.
 We then use **distance expressions** to extend this ground distance to distributions and evolution sequences. 
 
+In particular, in some contexts rank function can be used to express any difference between the desired value of some parameters of interest and the data actually obtained, which can be interpreted as a flaw in the behaviour of the system.
+In this case we may name rank functions as **penalty functions** and use them to define a **ground hemidistance on data states**, expressing how much a data state is worse than another with respect to the task identified by the penalty. 
 
-## Penalty functions
 
-To capture how well a system is fulfilling a particular task, we use a **penalty function** $\rho \colon \mathbf{D} \to [0,1]$, i.e., a continuous function that assigns to each data state $\mathbf{d}$ a penalty in $[0,1]$ expressing how far the values of the parameters of interest (i.e., related to the considered task) in $\mathbf{d}$ are from their desired ones.
-Hence, $\rho(\mathbf{d}) = 0$ if $\mathbf{d}$ respects all the parameters. 
 
-We can then use a penalty function $\rho$ to obtain a **distance on data states**, i.e., the following $1$-bounded _hemimetric_:
+
+## Rank functions
+
+To capture how well a system is fulfilling a particular task, we use a **rank function** $\rho \colon \mathbf{D} \to [0,1]$, i.e., a continuous function that assigns to each data state $\mathbf{d}$ a rank in $[0,1]$ expressing an observation on the status of the system.
+
+We can then use a rank function $\rho$ to obtain a **distance on data states**, i.e., the following $1$-bounded _metric_:
+
+$$m_{\rho,\tau}(d_1,d_2) = |\rho_{\tau}(d_2) - \rho_{\tau}(d_1)|$$.
+
+We use the term **penality function** if the rank function expresses 
+how far the values of the parameters of interest (i.e., related to the considered task) in $\mathbf{d}$ are from their desired ones.
+In this case, $\rho(\mathbf{d}) = 0$ if $\mathbf{d}$ respects all the parameters. 
+Moreover, function $\rho$ is used to obtain a **hemidistance on data states**, i.e., the following $1$-bounded _hemimetric_:
 
 $$m_{\rho,\tau}(d_1,d_2) = \max (\rho_{\tau}(d_2) - \rho_{\tau}(d_1), 0)$$
 
@@ -136,7 +146,7 @@ $m_{\rho,\tau}(\mathbf{d}_1,\mathbf{d}_2)$ expresses how much $\mathbf{d}_2$ is 
 
 ## Distance over distributions
 
-We now need to lift the hemimetric $m_{\rho,\tau}$ to a hemimetric over distributions over data states.
+We now need to lift the (hemi)metric $m_{\rho,\tau}$ to a (hemi)metric over distributions over data states.
 To this end, we use the Wasserstein lifting:
 
 $$W(m_{\rho,\tau})(\mu,\nu) = \inf_{c \in C(\mu,\nu)} \int_{D \times D} m_{\rho,\tau}(d,d') \partial c(d,d')$$
