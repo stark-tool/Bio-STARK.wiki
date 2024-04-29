@@ -267,7 +267,9 @@ Then, we define the distance <code>intdMax</code> as the maximal value returned 
 
 
 Then, we define a robustness formula, in particular an atomic formula, namely an instance of <code>AtomicRobustnessFormula</code>.
-This formula will be evaluated on the evolution sequence <code>sequence</code> and expresses that the distance, expressed by expression distance <code>distanceMaxZ1Z2Z3</code> between that evolution sequence and the evolution sequence obtained from it by applying the perturbation returned by method <code>itZ1TranslRate(x)</code>, is below a given threshold.
+This formula will be evaluated on the evolution sequence <code>sequence</code> and expresses that the distance, according to expression distance <code>distanceMaxZ1Z2Z3</code>, between <code>sequence</code> and the evolution sequence obtained from it by applying the perturbation returned by method <code>itZ1TranslRate(x)</code>, is below a given threshold.
+In particular, we test twenty values for the threshold: 0.01, 0.02, 0.03, .... , 0.20.
+The three 
            
 
 
@@ -283,8 +285,11 @@ This formula will be evaluated on the evolution sequence <code>sequence</code> a
             );
 
             double[][] robEvaluations = new double[20][2];
+
             RobustnessFormula robustF;
+
             int index=0;
+
             for(double thresholdV = 0.01; thresholdV<0.21 ; thresholdV = thresholdV + 0.01){
                 robustF = new AtomicRobustnessFormula(itZ1TranslRate(x,w1,w2,replica),
                         intdMax,
