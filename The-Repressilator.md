@@ -249,7 +249,7 @@ The code used for such an estimation can be found in the implementation of the e
 
 
 ## Model checking
-We employ the model checker of BIO-STARK in order to verify a robustness property of the repressilator.
+We employ the model checker of BIO-STARK to verify a robustness property of the repressilator.
 In particular, we want to check to which extend the system satisfies a property expressing robustness in protein level with respect to protein translation deregulation.
 
 Protein translation deregulation is modelled through the perturbation given by <code>itZ1TranslRate</code>, with parameters 
@@ -258,6 +258,7 @@ Protein translation deregulation is modelled through the perturbation given by <
 In order to check whether the perturbed systems re-aligns with the nominal one, we measure a distance between them in the interval [800,900], and we check whether this distance is below a given threshold.
 The distance corresponds to the maximal distance, in all points in the interval [800,900], with respect to the level of all proteins.
 
+Technically, we proceed as follows.
 Firstly, we combine the distances <code>distanceZi</code>, with i=1,2,3, to obtain their maximal one.
 This is the distance <code>dMax</code>, which is an instance of [MaxDistanceExpression](https://github.com/stark-tool/Bio-STARK/wiki/Class-MaxDistanceExpression).
 Then, we define the distance <code>intdMax</code> as the maximal value returned by <code>dMax</code> in interval [800,900].
