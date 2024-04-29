@@ -1,6 +1,7 @@
 Stochastic simulation is fundamental in system biology, since it allows for capturing the effects of external interference and internal fluctuations on the behaviour of a system.
 These _perturbations_ might be due to an unpredictable environment; to a dynamic, noisy, behaviour of the system itself; or even to the lack of knowledge on the exact behaviour of, e.g., a disease.
 Moreover, the complex behaviour of systems arises from the interaction of their numerous components: malfunctioning or corruption of these interactions may originate in severe diseases, such as cancer or diabetes.
+
 It is then crucial to study the effects of perturbations on a system, and whether the system maintains its nominal behaviour in spite of their presence.
 We have introduced BIO-STARK with this exact purpose.
 
