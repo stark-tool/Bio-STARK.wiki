@@ -16,8 +16,8 @@ For $i=1, 2, 3$ we have the following variables that will allow us to model the 
 * $AG_i $: models the active promoter, $AG_i$ is 1 if the promoter is active, otherwise $AG_i$ is 0;
 * $X_i$: amount of mRNA molecules;
 * $Z_i$: amount of proteins;
-* $kon_{i}$: rate constant of gene I activation;
-* $koff_{i}$ : rate constant of gene I deactivation;
+* $kon_{i}$: rate constant of gene i activation;
+* $koff_{i}$ : rate constant of gene i deactivation;
 * $s_{0,i}$ : rate constant of transcription;
 * $s_{1,i}$ : rate constant of translation;
 * $d_{0,i}$ : rate constant of mRNA degradation;
