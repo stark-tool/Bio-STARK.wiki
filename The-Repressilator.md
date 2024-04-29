@@ -73,7 +73,7 @@ A system modelling a network with 3 genes is an instance of [TimedSystem](https:
             
 
 
-Essentially, <code>system</code> an instance of [TimedSystem](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem) such that:
+Essentially, <code>system</code> is a configuration, namely an instance of [TimedSystem](https://github.com/stark-tool/Bio-STARK/wiki/Class-TimedSystem), such that:
 * the controller does nothing, therefore it is an instance of [NilController](https://github.com/stark-tool/Bio-STARK/wiki/Class-NilController). We remind that, in general, controllers can be used to control the system, like, e.g., if we want to model a therapy scheduling. In this example we do not need them;
 * the initial state is the [data state](https://github.com/stark-tool/Bio-STARK/wiki/Data-States) returned by static method <code>getInitialState</code>. This methods sets the values of the four variables representing time with the values given as arguments and, then, it assigns the initial value to all variables representing active or inactive promoter, number of mRNA molecules and proteins and constant rates for all reactions;
 * the environment is the [function over data states](https://github.com/stark-tool/Bio-STARK/wiki/Interface-Data-State-Function) returned by static method <code>selectAndApplyReaction</code>. The function selects the next reaction according to Gillespie algorithm and modifies the state accordingly, namely by adding products, removing reactants and adjusting the rate constant of promoters' activation according to the new value of proteins (which may be reactants or products of reactions);
