@@ -250,7 +250,7 @@ The code used for such an estimation can be found in the implementation of the e
 
 ## Model checking
 We employ the model checker of BIO-STARK to verify a robustness property of the repressilator.
-In particular, we want to check to which extend the system satisfies a property expressing robustness in protein level with respect to protein translation deregulation.
+In particular, we want to check to which extent the system satisfies a property expressing robustness in protein level with respect to protein translation deregulation.
 
 Protein translation deregulation is modelled through the perturbation given by <code>itZ1TranslRate</code>, with parameters 
 <code>replica</code>=5, <code>w1</code>=50, <code>w2</code>=50, which implies that the perturbations terminates its effects after 500 time points.
