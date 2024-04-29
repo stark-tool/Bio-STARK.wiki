@@ -282,16 +282,22 @@ This formula will be evaluated on the evolution sequence <code>sequence</code> a
                     900
             );
 
-            double THRESHOLD = 0.04;
-
-            RobustnessFormula robF = new AtomicRobustnessFormula(itZ1TranslRate(x,w1,w2,replica),
-                    intdMax,
-                    RelationOperator.LESS_OR_EQUAL_THAN,
-                    THRESHOLD);
-
-            TruthValues value1 = new ThreeValuedSemanticsVisitor(rand,50,1.96).eval(robF).eval(5, 0, sequence);
-            System.out.println(" ");
-            System.out.println("\n robF evaluation at 0: " + value1);
+            double[][] robEvaluations = new double[20][2];
+            RobustnessFormula robustF;
+            int index=0;
+            for(double thresholdV = 0.01; thresholdV<0.21 ; thresholdV = thresholdV + 0.01){
+                robustF = new AtomicRobustnessFormula(itZ1TranslRate(x,w1,w2,replica),
+                        intdMax,
+                        RelationOperator.LESS_OR_EQUAL_THAN,
+                        thresholdV);
+                TruthValues value1 = new ThreeValuedSemanticsVisitor(rand,50,1.96).eval(robustF).eval(5, 0, sequence);
+                System.out.println(" ");
+                System.out.println("\n robustF evaluation at " + thresholdV + ": " + value1);
+                robEvaluations[index][1]=value1.valueOf();
+                robEvaluations[index][0]=thresholdV;
+                index++;
+            }
+            Util.writeToCSV("./evalR.csv",robEvaluations);
 
 
 
