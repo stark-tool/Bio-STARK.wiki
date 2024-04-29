@@ -46,7 +46,7 @@ We have four variables allowing for managing time, namely:
 * _timeDelta_, representing the duration of the current computation step; 
 * _granularity_, representing the chosen granularity, i.e., the time interval between time points,
 
-Then we have and a _finite_ set $\mathrm{Var}$ of variables carrying all quantities of the system.
+Then we have and a _finite_ set $\mathrm{Var}$ of variables carrying all quantities of the system, such as the number of molecules of a given species or the constant rate of a reaction.
 Without loosing generality, we can assume that each variable $x$ takes values over some domain $D_x$ that is either a finite set, or a compact subset of $\mathbb{R}$.
 Moreover, as the set of variables is finite, we can always assume it to be ordered.
 
