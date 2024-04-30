@@ -7,4 +7,3 @@ we model a repressilator with 3 genes, by adopting the 2 two state model of gene
 we consider the  Isocitrate DeHydrogenase Regulatory System (IDHKP-IDH) of the bacterium Escherichia coli.
 
 
-All the files with the specifications and the tests scripts for the case studies above can be found [here](https://github.com/stark-tool/Bio-STARK/tree/working/cli/src/test/resources).
