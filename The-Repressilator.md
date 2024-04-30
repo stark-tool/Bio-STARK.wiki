@@ -305,4 +305,4 @@ The results obtained for the twenty values of the threshold are stored in a .csv
             Util.writeToCSV("./evalR.csv",robEvaluations);
 
 
-The complete script, can be found [here](https://github.com/stark-tool/Bio-STARK/blob/Tony/examples/Isocitrate/src/main/java/it/unicam/quasylab/jspear/examples/Repressilator/Main.java)
+The complete script, can be found [here](https://github.com/stark-tool/Bio-STARK/blob/Tony/examples/Repressilator/src/main/java/it/unicam/stark-tool/Bio-STARK/examples/Repressilator/Main.java)
