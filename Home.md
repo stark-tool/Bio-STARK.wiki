@@ -2,7 +2,7 @@
 
 We present (**Bio-STARK**), our Java tool for the specification, analysis and verification of robustness properties of biological systems.
 
-Bio-STARK is an extension of our tool [STARK](https://github.com/quasylab/jspear), the _Software Tool for the Analysis of Robustness in the unKnown environment_, which was proposed for the specification, analysis and verification of robustness properties of Cyber-Physical Systems (CPSs).
+Bio-STARK is an extension of our tool [STARK](https://github.com/quasylab/jspear), the _**S**oftware **T**ool for the **A**nalysis of **R**obustness in the un**K**nown environment_, which was proposed for the specification, analysis and verification of robustness properties of Cyber-Physical Systems (CPSs).
 
 Bio-STARK is based on the _evolution sequence model_ for the representation of the behaviour of systems, and on the _Robustness Temporal logic_ (_RobTL_)  for the specification of robustness properties of systems.
 
